@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn thi AID301c</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>:root{
+  --paper:#F3F6FB;--grid:#E2E8F3;--surface:#FFFFFF;--ink:#1D2135;--muted:#5B6382;
+  --line:#D6DCEA;--violet:#4A2F9A;--violet-soft:#EEE9FC;--on-violet:#FFFFFF;
+  --red:#BF342B;--red-soft:#FCEBE8;--rule:#F0A7A1;--green:#2A7849;--green-soft:#E3F3E9;
+  --amber:#9A6200;--amber-soft:#FFF3D6;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#11142A;--grid:#191E3A;--surface:#191D35;--ink:#E7E9F5;--muted:#A3A9C6;
+  --line:#2D3357;--violet:#B9A8FF;--violet-soft:#2A2553;--on-violet:#160F33;
+  --red:#FF8B80;--red-soft:#3B1E26;--rule:#6B3440;--green:#7CD7A0;--green-soft:#163628;
+  --amber:#F5C060;--amber-soft:#3A2E12;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#11142A;--grid:#191E3A;--surface:#191D35;--ink:#E7E9F5;--muted:#A3A9C6;
+  --line:#2D3357;--violet:#B9A8FF;--violet-soft:#2A2553;--on-violet:#160F33;
+  --red:#FF8B80;--red-soft:#3B1E26;--rule:#6B3440;--green:#7CD7A0;--green-soft:#163628;
+  --amber:#F5C060;--amber-soft:#3A2E12;color-scheme:dark;}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--paper);color:var(--ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+h1,h2,h3{line-height:1.25;margin:0}
+[hidden]{display:none!important}
+
+/* header */
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:18px}
+.brand h1{font-size:1.6rem;font-weight:700;letter-spacing:-.01em}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.count{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.count-lbl{font-size:.85rem;color:var(--muted)}
+.count-num{font-weight:700;color:var(--violet);font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.count-num small{font-size:.5em;font-weight:600;margin:0 .35em 0 .1em;color:var(--muted)}
+.meter{display:flex;gap:14px;align-items:center;padding-bottom:16px;font-size:.88rem;color:var(--muted)}
+.meter .bar{flex:1}
+.meter b{color:var(--ink);font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--violet);border-radius:3px;transition:width .3s}
+.tabs-wrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:0;background:none;padding:12px 12px 10px;font-weight:500;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--violet);border-bottom-color:var(--violet);font-weight:600}
+.tab .n{display:inline-block;min-width:1.4em;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--red-soft);color:var(--red);font-size:.75rem;font-weight:600;text-align:center}
+
+main{padding-top:24px;padding-bottom:64px}
+.view>h2{font-size:1.3rem;margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:64ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel+.panel{margin-top:16px}
+
+/* buttons */
+.btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;line-height:1.2}
+.btn:hover{border-color:var(--violet)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:var(--on-violet)}
+.btn.ghost{border-color:transparent;background:none;color:var(--muted)}
+.btn.ghost:hover{color:var(--violet)}
+.btn.sm{padding:6px 10px;font-size:.88rem}
+.btn.good{border-color:var(--green);color:var(--green)}
+.btn.good:hover{background:var(--green-soft)}
+.btn.again{border-color:var(--red);color:var(--red)}
+.btn.again:hover{background:var(--red-soft)}
+.btn:disabled{opacity:.5;cursor:default}
+kbd{font:500 .72rem/1 "Be Vietnam Pro",sans-serif;padding:3px 5px;border:1px solid currentColor;border-radius:4px;opacity:.6}
+@media (hover:none){kbd{display:none}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* forms */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 16px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:.88rem;color:var(--muted)}
+.field input,.field select{padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-size:1rem;min-width:0}
+.check{display:flex;gap:8px;align-items:center;font-size:.92rem;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--violet)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+.chip-btn{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;font-size:.86rem;cursor:pointer}
+.chip-btn:hover{border-color:var(--violet);color:var(--violet)}
+.setup-foot{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.setup-foot .info{color:var(--muted);font-size:.9rem}
+
+/* plan */
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.day.today{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet)}
+.day.exam{border-color:var(--red)}
+.day-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.day-h h3{font-size:1.08rem}
+.day-h p{margin:0;color:var(--muted);font-size:.88rem}
+.today-tag{font-size:.8rem;font-weight:600;color:var(--on-violet);background:var(--violet);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.blk{display:grid;grid-template-columns:auto 58px 1fr auto;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid var(--grid)}
+.blk:first-of-type{border-top:0}
+.blk.next{background:var(--violet-soft)}
+.blk .tm{font-variant-numeric:tabular-nums;font-weight:600;color:var(--violet);font-size:.95rem}
+.blk .ti{font-weight:500}
+.blk .ds{display:block;color:var(--muted);font-size:.85rem}
+.blk.done .ti{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
+.blk input{width:20px;height:20px;accent-color:var(--violet);cursor:pointer}
+@media (max-width:560px){.blk{grid-template-columns:auto 1fr;}.blk .tm{grid-column:2}.blk .tx{grid-column:2}.blk .go{grid-column:2;justify-self:start}.blk input{grid-row:1/span 3;align-self:start;margin-top:2px}}
+.tips{margin:0;padding-left:20px;color:var(--muted)}
+.tips li{margin:4px 0}
+
+/* flashcard */
+.run-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font-size:.92rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.run-top b{color:var(--ink)}
+.fc{position:relative;margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:6px 14px 14px 6px;
+  padding:22px 22px 22px 58px;min-height:300px;cursor:pointer;
+  background-image:linear-gradient(90deg,transparent 40px,var(--rule) 40px,var(--rule) 42px,transparent 42px,transparent 45px,var(--rule) 45px,var(--rule) 47px,transparent 47px);
+  box-shadow:0 1px 0 var(--line),0 8px 24px -16px rgba(40,30,90,.35);transition:transform .25s}
+.fc.is-flipped{cursor:default}
+.fc.flip-anim{animation:flip .32s ease}
+@keyframes flip{0%{transform:perspective(900px) rotateX(0)}50%{transform:perspective(900px) rotateX(9deg)}100%{transform:perspective(900px) rotateX(0)}}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.qno{font-weight:700;color:var(--violet)}
+.chip{font-size:.78rem;padding:2px 9px;border-radius:999px;background:var(--grid);color:var(--muted)}
+.chip.ext{background:var(--violet-soft);color:var(--violet);font-weight:600}
+.chip.multi{background:var(--amber-soft);color:var(--amber);font-weight:600}
+.qtext{font-family:Lora,Georgia,"Times New Roman",serif;font-size:1.22rem;line-height:1.6;margin:0 0 16px;max-width:68ch}
+.olist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.olist li{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:6px 8px;border-radius:8px;color:var(--muted)}
+.olist li .ol{font-weight:600}
+.olist li.ok{background:var(--green-soft);color:var(--ink);font-weight:500}
+.olist li.ok .ol{color:var(--green)}
+.answer{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line);animation:rise .25s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.answer .lbl{font-size:.85rem;color:var(--green);font-weight:600}
+.answer .txt{font-size:1.08rem;font-weight:600;margin-top:2px}
+.note{margin-top:10px;padding:8px 12px;border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;font-size:.9rem}
+.noans{color:var(--amber);font-weight:500}
+.hint{color:var(--muted);font-size:.88rem;margin:18px 0 0}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.acts .btn{min-width:150px;justify-content:center;padding:12px 18px}
+
+/* quiz */
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;margin:14px 0}
+.opts{display:grid;gap:10px}
+.opt{appearance:none;text-align:left;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;width:100%;padding:12px 14px;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;cursor:pointer;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--violet)}
+.opt .ol{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);font-weight:600;font-size:.88rem;background:var(--surface)}
+.opt.multi .ol{border-radius:6px}
+.opt .ot{padding-top:3px}
+.opt.sel{border-color:var(--violet);background:var(--violet-soft)}
+.opt.sel .ol{background:var(--violet);border-color:var(--violet);color:var(--on-violet)}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.ok .ol{background:var(--green);border-color:var(--green);color:var(--surface)}
+.opt.bad{border-color:var(--red);background:var(--red-soft)}
+.opt.bad .ol{background:var(--red);border-color:var(--red);color:var(--surface)}
+.opt.bad .ot{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;font-weight:600}
+.fb.ok{color:var(--green)}.fb.bad{color:var(--red)}
+.timer{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);font-size:1.05rem}
+.timer.low{color:var(--red)}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pal button{width:38px;height:34px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);font-size:.85rem;cursor:pointer;font-variant-numeric:tabular-nums}
+.pal button.ans{background:var(--violet-soft);border-color:var(--violet);color:var(--violet);font-weight:600}
+.pal button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.nav-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* results */
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.score .big{font-size:3rem;font-weight:700;color:var(--violet);line-height:1;font-variant-numeric:tabular-nums}
+.score .pct{font-size:1.2rem;font-weight:600}
+.rv{border-top:1px solid var(--line);padding:16px 0}
+.rv:first-child{border-top:0}
+.rv .qtext{font-size:1.05rem;margin-bottom:8px}
+.rv .yours{color:var(--red)}
+.rv .yours s{text-decoration-thickness:2px}
+.rv .right{color:var(--green);font-weight:500}
+.rv p{margin:4px 0}
+
+/* wrong & search */
+.item{border-top:1px solid var(--line);padding:16px 0}
+.item:first-child{border-top:0;padding-top:4px}
+.item .qtext{font-size:1.05rem;margin-bottom:8px}
+.item-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+.search{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-size:1.05rem;color:var(--ink)}
+mark{background:var(--amber-soft);color:inherit;padding:0 1px;border-radius:2px}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}
+
+/* stats */
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.st{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.st b{display:block;font-size:1.7rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.st span{color:var(--muted);font-size:.86rem}
+.tp{padding:12px 0;border-top:1px solid var(--line)}
+.tp:first-child{border-top:0}
+.tp-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tp-h span{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.foot{color:var(--muted);font-size:.84rem;margin-top:28px;max-width:70ch}
+@media (max-width:560px){.fc{padding:18px 16px 18px 52px}.qcard{padding:16px}.qtext{font-size:1.1rem}.count{align-items:flex-start;text-align:left}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.bank{display:inline-flex;gap:4px;margin-top:10px;padding:3px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
+.bank-btn{appearance:none;border:0;background:none;padding:6px 12px;border-radius:7px;font-weight:600;cursor:pointer;color:var(--muted);font-size:.92rem}
+.bank-btn span{font-weight:400;font-size:.82rem;margin-left:2px}
+.bank-btn[aria-pressed="true"]{background:var(--violet);color:var(--on-violet)}
+.chip.fix{background:var(--red-soft);color:var(--red);font-weight:600}
+.day.optional{border-style:dashed}
+.bank-tag{font-size:.78rem;font-weight:600;color:var(--violet);background:var(--violet-soft);padding:1px 7px;border-radius:999px;margin-left:6px}
+
+/* larger flashcard */
+#v-fc .run-top{font-size:1rem}
+.fc{min-height:440px;padding:34px 40px 34px 76px;border-radius:8px 18px 18px 8px;margin:20px 0 24px;
+  background-image:linear-gradient(90deg,transparent 52px,var(--rule) 52px,var(--rule) 54px,transparent 54px,transparent 58px,var(--rule) 58px,var(--rule) 60px,transparent 60px)}
+.fc .meta{margin-bottom:18px}
+.fc .qno{font-size:1.15rem}
+.fc .chip{font-size:.85rem;padding:3px 11px}
+.fc .qtext{font-size:1.6rem;line-height:1.55;margin-bottom:24px;max-width:none}
+.fc .olist{gap:8px}
+.fc .olist li{font-size:1.18rem;line-height:1.5;padding:10px 12px;grid-template-columns:36px 1fr;color:var(--ink)}
+.fc .olist li:not(.ok){opacity:.82}
+.fc.is-flipped .olist li:not(.ok){opacity:.55}
+.fc .answer{margin-top:24px;padding-top:20px}
+.fc .answer .lbl{font-size:1rem}
+.fc .answer .txt{font-size:1.4rem;line-height:1.45;margin-top:4px}
+.fc .note{font-size:1.02rem;padding:10px 14px}
+.fc .hint{font-size:1rem;margin-top:26px}
+#v-fc .acts{gap:16px}
+#v-fc .acts .btn{min-width:200px;padding:16px 26px;font-size:1.1rem;border-width:2px;border-radius:10px}
+#v-fc .acts kbd{font-size:.95rem;padding:3px 7px}
+@media (min-width:1000px){#v-fc{margin:0 -40px}}
+@media (max-width:560px){
+  .fc{min-height:360px;padding:22px 18px 22px 56px;
+    background-image:linear-gradient(90deg,transparent 38px,var(--rule) 38px,var(--rule) 40px,transparent 40px,transparent 43px,var(--rule) 43px,var(--rule) 45px,transparent 45px)}
+  .fc .qtext{font-size:1.32rem}
+  .fc .olist li{font-size:1.06rem;padding:8px 6px;grid-template-columns:30px 1fr}
+  .fc .answer .txt{font-size:1.22rem}
+  #v-fc .acts .btn{min-width:0;flex:1;padding:14px 10px;font-size:1.05rem}
+}
+
+.sync{font-size:.8rem;padding:2px 9px;border-radius:999px;background:var(--grid);color:var(--muted);white-space:nowrap}
+.sync[data-s="on"]{background:var(--green-soft);color:var(--green)}
+.sync[data-s="err"]{background:var(--red-soft);color:var(--red)}
+.swipe-hint{display:none}
+@media (hover:none){.swipe-hint{display:block;text-align:center}}
+@media (max-width:560px){.meter{flex-wrap:wrap;gap:6px 12px}.meter .bar{flex-basis:100%;order:3}}
+.bank-btn{white-space:nowrap}
+@media (max-width:400px){.bank-btn{padding:6px 10px}.bank-btn span{font-size:.75rem}}
+.opt{grid-template-columns:32px minmax(0,1fr)}
+.olist li{grid-template-columns:28px minmax(0,1fr)}
+.fc .olist li{grid-template-columns:36px minmax(0,1fr)}
+.opt .ot,.olist li>span:last-child,.qtext,.answer .txt,.rv p{min-width:0;overflow-x:auto;overflow-y:hidden}
+
+/* EN / VI stage on flashcard */
+.fc{cursor:pointer}.fc.is-flipped{cursor:pointer}
+.lang{display:inline-block;font-size:.82rem;font-weight:600;padding:3px 10px;border-radius:999px;margin:-6px 0 14px;background:var(--grid);color:var(--muted)}
+.lang.vi{background:var(--violet-soft);color:var(--violet)}
+.fc.is-vi{border-color:var(--violet)}
+.fc.is-vi .qtext{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:1.45rem;line-height:1.6}
+#v-fc .acts .btn.lang-btn{min-width:150px;border-color:var(--violet);color:var(--violet)}
+#v-fc .acts .btn.lang-btn:hover{background:var(--violet-soft)}
+.hint .swipe-hint{display:none}
+@media (hover:none){.hint .swipe-hint{display:inline}}
+@media (max-width:560px){
+  .fc.is-vi .qtext{font-size:1.22rem}
+  #v-fc .acts{gap:8px}
+  #v-fc .acts .btn{padding:14px 6px;font-size:.98rem}
+  #v-fc .acts .btn.lang-btn{min-width:0;flex:0 1 auto;padding:14px 10px}
+}
+</style></head><body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <h1>Ôn thi AID301c</h1>
+      <div class="bank" role="group" aria-label="Chọn bộ câu hỏi">
+        <button class="bank-btn" data-act="bank" data-b="main" aria-pressed="true">Phần 1: File gốc <span>100 câu</span></button>
+        <button class="bank-btn" data-act="bank" data-b="ext" aria-pressed="false">Phần 2: Đề Facebook <span>100 câu</span></button>
+      </div>
+      <p id="bankDesc"></p>
+    </div>
+    <div class="count">
+      <span class="count-lbl">Còn lại đến giờ thi, 7:30 Thứ Bảy 5/12</span>
+      <span class="count-num" id="countdown">--</span>
+    </div>
+  </div>
+  <div class="wrap meter">
+    <span>Đã thuộc <b id="mMastered">0</b>/<b id="mTotal">0</b></span>
+    <div class="bar" aria-hidden="true"><i id="mBar" style="width:0"></i></div>
+    <span>Đã học <b id="mSeen">0</b></span>
+    <span class="sync" id="syncState" data-s="local"></span>
+  </div>
+</header>
+<div class="tabs-wrap">
+  <nav class="wrap tabs" role="tablist" aria-label="Chức năng">
+    <button class="tab" role="tab" data-view="plan" aria-selected="true">Lịch học</button>
+    <button class="tab" role="tab" data-view="fc">Flashcard</button>
+    <button class="tab" role="tab" data-view="practice">Luyện tập</button>
+    <button class="tab" role="tab" data-view="exam">Thi thử</button>
+    <button class="tab" role="tab" data-view="wrong">Câu sai<span class="n" id="tabWrong" hidden>0</span></button>
+    <button class="tab" role="tab" data-view="search">Tra cứu</button>
+    <button class="tab" role="tab" data-view="stats">Tiến độ</button>
+  </nav>
+</div>
+
+<main class="wrap">
+  <section class="view" id="v-plan">
+    <h2>Lịch học đến ngày thi 5/12</h2>
+    <p class="lead">Học Phần 1 (2 đề trong file gốc) trước, rồi Phần 2 (2 đề bổ sung từ Facebook). Hai phần tách riêng, mỗi phần có tiến độ và mục "Câu sai" riêng. Bấm "Bắt đầu" để mở đúng nội dung cần học, tích ô khi xong.</p>
+    <div id="planList"></div>
+  </section>
+
+  <section class="view" id="v-fc" hidden>
+    <h2>Flashcard</h2>
+    <div id="fcSetup">
+      <p class="lead">Đọc câu hỏi, tự nhớ đáp án, rồi lật thẻ. Chọn "Chưa nhớ" thì thẻ sẽ quay lại sau vài thẻ nữa.</p>
+      <div class="panel">
+        <div class="chips" data-for="fc"></div>
+        <div class="form">
+          <label class="field">Từ câu<input type="number" id="fcFrom" min="1" max="100" value="1"></label>
+          <label class="field">Đến câu<input type="number" id="fcTo" min="1" max="100" value="70"></label>
+          <label class="field">Chủ đề<select id="fcTopic" class="topicSel"></select></label>
+          <label class="field">Lọc thẻ<select id="fcFilter" class="filterSel"></select></label>
+        </div>
+        <div class="setup-foot">
+          <label class="check"><input type="checkbox" id="fcShuffle"> Xáo trộn thứ tự</label>
+          <label class="check"><input type="checkbox" id="fcShowOpts" checked> Hiện các phương án ở mặt trước</label>
+        </div>
+        <div class="setup-foot">
+          <button class="btn primary" data-act="fc-start">Bắt đầu học thẻ</button>
+          <span class="info" id="fcInfo"></span>
+        </div>
+      </div>
+    </div>
+    <div id="fcRun"></div>
+  </section>
+
+  <section class="view" id="v-practice" hidden>
+    <h2>Luyện tập</h2>
+    <div id="pSetup">
+      <p class="lead">Chọn đáp án là biết ngay đúng sai. Câu làm sai được ghi vào mục "Câu sai" để ôn lại.</p>
+      <div class="panel">
+        <div class="chips" data-for="p"></div>
+        <div class="form">
+          <label class="field">Từ câu<input type="number" id="pFrom" min="1" max="100" value="1"></label>
+          <label class="field">Đến câu<input type="number" id="pTo" min="1" max="100" value="566"></label>
+          <label class="field">Chủ đề<select id="pTopic" class="topicSel"></select></label>
+          <label class="field">Lọc câu<select id="pFilter" class="filterSel"></select></label>
+          <label class="field">Số câu<input type="number" id="pCount" min="1" max="100" value="30"></label>
+        </div>
+        <div class="setup-foot">
+          <label class="check"><input type="checkbox" id="pShuf"> Xáo trộn thứ tự phương án</label>
+        </div>
+        <div class="setup-foot">
+          <button class="btn primary" data-act="q-start" data-k="p">Bắt đầu luyện tập</button>
+          <span class="info" id="pInfo"></span>
+        </div>
+      </div>
+    </div>
+    <div id="pRun"></div>
+  </section>
+
+  <section class="view" id="v-exam" hidden>
+    <h2>Thi thử</h2>
+    <div id="eSetup">
+      <p class="lead">Làm bài có giới hạn thời gian, chỉ chấm sau khi nộp. Số câu và thời gian dưới đây là mặc định để luyện, hãy chỉnh theo cấu trúc đề thật của bạn.</p>
+      <div class="panel">
+        <div class="chips" data-for="e"></div>
+        <div class="form">
+          <label class="field">Từ câu<input type="number" id="eFrom" min="1" max="100" value="1"></label>
+          <label class="field">Đến câu<input type="number" id="eTo" min="1" max="100" value="566"></label>
+          <label class="field">Chủ đề<select id="eTopic" class="topicSel"></select></label>
+          <label class="field">Số câu<input type="number" id="eCount" min="5" max="100" value="50"></label>
+          <label class="field">Thời gian (phút)<input type="number" id="eMin" min="1" max="300" value="60"></label>
+        </div>
+        <div class="setup-foot">
+          <label class="check"><input type="checkbox" id="eShuf" checked> Xáo trộn thứ tự phương án</label>
+        </div>
+        <div class="setup-foot">
+          <button class="btn primary" data-act="q-start" data-k="e">Bắt đầu thi thử</button>
+          <span class="info" id="eInfo"></span>
+        </div>
+      </div>
+    </div>
+    <div id="eRun"></div>
+  </section>
+
+  <section class="view" id="v-wrong" hidden>
+    <h2>Câu sai và thẻ chưa nhớ</h2>
+    <p class="lead">Câu nằm ở đây khi bạn làm sai hoặc chọn "Chưa nhớ". Trả lời đúng hoặc nhớ 2 lần liên tiếp thì câu tự rời danh sách.</p>
+    <div id="wrongBox"></div>
+  </section>
+
+  <section class="view" id="v-search" hidden>
+    <h2>Tra cứu nhanh</h2>
+    <p class="lead">Gõ từ khóa (có dấu hoặc không dấu) hoặc số câu để xem ngay đáp án.</p>
+    <input class="search" id="sInput" type="search" placeholder="Ví dụ: importance sampling, Dyna, 42" autocomplete="off">
+    <div class="panel" style="margin-top:14px"><div id="sRes"></div></div>
+  </section>
+
+  <section class="view" id="v-stats" hidden>
+    <h2>Tiến độ</h2>
+    <p class="lead">"Đã thuộc" là câu bạn đã trả lời đúng hoặc nhớ được ít nhất 2 lần liên tiếp.</p>
+    <div id="statsBox"></div>
+  </section>
+
+  <p class="foot" id="footText"></p>
+</main>
+
+<script>const QMAIN=[{"on":1,"q":"Which tool can help you scale your analysis with such massive data sources ?","o":[["A","Dask"],["B","CSV application"],["C","Visual Studio Code"],["D","Database"],["E","Pycharm"]],"a":"A","t":"re","n":1,"vq":"Công cụ nào giúp bạn mở rộng quy mô phân tích (scale) với các nguồn dữ liệu khổng lồ như vậy?","vo":["Dask","Ứng dụng CSV","Visual Studio Code","Cơ sở dữ liệu (database)","Pycharm"]},{"on":2,"q":"In the context of machine learning, why is Docker important?","o":[["A","It simplifies data visualization"],["B","It provides a standard environment for model deployment"],["C","It eliminates the need for coding"],["D","It is used for data storage"]],"a":"B","t":"re","n":2,"vq":"Trong machine learning, vì sao Docker quan trọng?","vo":["Nó giúp trực quan hóa dữ liệu đơn giản hơn","Nó cung cấp một môi trường chuẩn cho việc triển khai (deploy) mô hình","Nó loại bỏ nhu cầu viết code","Nó dùng để lưu trữ dữ liệu"]},{"on":3,"q":"Which of the following is not a valid way to pass parameter to a Spark MLlib model?","o":[["A","Pass a pickle file when the model is declared"],["B","Set the named parameters directly when the model is declared"],["C","Pass a ParamMap to the .fit() method of the model"],["D","Create a ParamMap, update it then pass it to a .fit() method of the model"],["E","Pass a ParamMap to the .fit() method of a pipeline"]],"a":"A","t":"re","n":3,"vq":"Đâu KHÔNG phải là cách hợp lệ để truyền tham số cho một mô hình Spark MLlib?","vo":["Truyền một file pickle khi khai báo mô hình","Đặt trực tiếp các tham số có tên khi khai báo mô hình","Truyền một ParamMap vào phương thức .fit() của mô hình","Tạo một ParamMap, cập nhật nó rồi truyền vào phương thức .fit() của mô hình","Truyền một ParamMap vào phương thức .fit() của một pipeline"]},{"on":4,"q":"If you were to munge the data into a pandas.DataFrame which of the following would describe a reasonable goal for the cleaning process?","o":[["A","customer on the rows and items like total_sales, name, most_bought on the columns"],["B","daily revenue on the rows items like customer_name and total on the columns"],["C","transactions on the rows and items like customer_name and item_id on the columns"],["D","None of the correct answer"]],"a":"A","t":"re","n":4,"vq":"Nếu xử lý (munge) dữ liệu thành một pandas.DataFrame, mô tả nào sau đây là mục tiêu hợp lý cho quá trình làm sạch?","vo":["Mỗi hàng là một khách hàng; các cột là total_sales, name, most_bought","Mỗi hàng là doanh thu theo ngày; các cột là customer_name và total","Mỗi hàng là một giao dịch; các cột là customer_name và item_id","Không có đáp án đúng"]},{"on":5,"q":"Which of the following is NOT a component of the confusion matrix?","o":[["A","True Negatives (TN)"],["B","False Positives (FP)"],["C","True Positives (TP)"],["D","Average Score (AS)"],["E","False Negatives (FN)"]],"a":"D","t":"re","n":5,"vq":"Đâu KHÔNG phải là thành phần của ma trận nhầm lẫn (confusion matrix)?","vo":["True Negatives (TN) – âm tính đúng","False Positives (FP) – dương tính giả","True Positives (TP) – dương tính đúng","Average Score (AS) – điểm trung bình","False Negatives (FN) – âm tính giả"]},{"on":6,"q":"In supervised learning, what is the term for the process of adjusting model parameters based on training data?","o":[["A","Learning"],["B","Estimation"],["C","Model Fitting"],["D","Labeling"]],"a":"ABC","t":"re","n":6,"vq":"Trong supervised learning, quá trình điều chỉnh tham số mô hình dựa trên dữ liệu huấn luyện được gọi là gì?","vo":["Learning (học)","Estimation (ước lượng)","Model Fitting (khớp mô hình)","Labeling (gán nhãn)"]},{"on":7,"q":"What is the primary focus of the F1 Score?","o":[["A","True negatives."],["B","False positives."],["C","True positives and false negatives."],["D","True positives and false positives."]],"a":"C","t":"re","n":7,"vq":"F1 Score tập trung chủ yếu vào điều gì?","vo":["True negatives.","False positives.","True positives và false negatives.","True positives và false positives."]},{"on":8,"q":"What is one way to optimize model training in scikit-learn?","o":[["A","Increase the number of features"],["B","Use the njobs argument"],["C","Decrease the dataset size"],["D","Avoid using any optimization algorithms"]],"a":"B","t":"re","n":8,"vq":"Một cách để tối ưu việc huấn luyện mô hình trong scikit-learn là gì?","vo":["Tăng số lượng feature","Dùng tham số njobs (chạy song song)","Giảm kích thước tập dữ liệu","Tránh dùng mọi thuật toán tối ưu"]},{"on":9,"q":"In the context of topic modeling, what does the bag-of-words representation refer to?","o":[["A","A method of visualizing data in three dimensions."],["B","A technique for organizing documents based on their length."],["C","A way of representing text data by counting the frequency of words."],["D","A model that predicts the next word in a sentence."]],"a":"C","t":"re","n":9,"vq":"Trong topic modeling, biểu diễn bag-of-words là gì?","vo":["Phương pháp trực quan hóa dữ liệu trong ba chiều.","Kỹ thuật sắp xếp văn bản theo độ dài.","Cách biểu diễn dữ liệu văn bản bằng cách đếm tần suất của từ.","Mô hình dự đoán từ tiếp theo trong câu."]},{"on":10,"q":"Which type of service exposes an application to external users?","o":[["A","Cluster IP"],["B","Node Port"],["C","Load Balancer"],["D","Internal Service"]],"a":"C","t":"re","n":10,"vq":"Loại service nào đưa ứng dụng ra cho người dùng bên ngoài truy cập?","vo":["Cluster IP","Node Port","Load Balancer","Internal Service"]},{"on":11,"q":"What is the purpose of kubectl in kubernetes?","o":[["A","Automatic logging of requests and responses"],["B","A tool that makes it easy to run a single-node cluster locally"],["C","The primary node agent on each node, responsible for the processes running on that machine"],["D","The CLI for communicating with the kubernetes cluster"]],"a":"D","t":"re","n":11,"vq":"kubectl trong Kubernetes dùng để làm gì?","vo":["Tự động ghi log các request và response","Công cụ giúp chạy dễ dàng một cluster một node trên máy cục bộ","Agent chính trên mỗi node, chịu trách nhiệm các tiến trình chạy trên máy đó","Giao diện dòng lệnh (CLI) để giao tiếp với cluster Kubernetes"]},{"on":12,"q":"Which of the following is a key benefit of using Docker?","o":[["A","It requires more resources than virtual machines"],["B","It allows for easier deployment of applications"],["C","It is only suitable for small applications"],["D","It does not support multiple applications"]],"a":"B","t":"re","n":12,"vq":"Đâu là lợi ích chính của việc dùng Docker?","vo":["Nó cần nhiều tài nguyên hơn máy ảo","Nó giúp triển khai ứng dụng dễ dàng hơn","Nó chỉ phù hợp với ứng dụng nhỏ","Nó không hỗ trợ nhiều ứng dụng"]},{"on":13,"q":"What will the management team want to know after the sales data is released?","o":[["A","The number of products sold"],["B","If the teams are well-optimized based on historical sales data"],["C","The marketing budget for each team"],["D","The demographics of the customers"]],"a":"B","t":"re","n":13,"vq":"Ban quản lý sẽ muốn biết điều gì sau khi dữ liệu doanh số được công bố?","vo":["Số lượng sản phẩm đã bán","Các nhóm có được tối ưu tốt dựa trên dữ liệu doanh số lịch sử hay không","Ngân sách marketing của từng nhóm","Đặc điểm nhân khẩu học của khách hàng"]},{"on":14,"q":"In the OSEMN framework, what does the \"S\" stand for?","o":[["A","Scrubbing"],["B","Sampling"],["C","Structuring"],["D","Storing"]],"a":"A","t":"re","n":14,"vq":"Trong framework OSEMN, chữ \"S\" là viết tắt của gì?","vo":["Scrubbing (làm sạch dữ liệu)","Sampling (lấy mẫu)","Structuring (cấu trúc hóa)","Storing (lưu trữ)"]},{"on":15,"q":"Which of the following is a key aspect of applying data transformations?","o":[["A","Data collection"],["B","Iteration"],["C","Data visualization"],["D","Data storage"]],"a":"B","t":"re","n":15,"vq":"Đâu là khía cạnh then chốt khi áp dụng các phép biến đổi dữ liệu (data transformations)?","vo":["Thu thập dữ liệu","Lặp lại nhiều vòng (iteration)","Trực quan hóa dữ liệu","Lưu trữ dữ liệu"]},{"on":16,"q":"Which of the following is NOT an example of assumption that you work with when making probability statements about a sample of data?","o":[["A","That there is an underlying population that your sample comes from"],["B","That the population follows an assumed probability distribution"],["C","That the observations in your sample are independent and identically distributed"],["D","That random variables represent the possible values that the data can take"],["E","That the probability statement applies to one observation at a time in a data set"]],"a":"E","t":"re","n":16,"vq":"Đâu KHÔNG phải là giả định bạn dùng khi đưa ra phát biểu xác suất về một mẫu dữ liệu?","vo":["Có một tổng thể (population) mà mẫu của bạn được lấy ra từ đó","Tổng thể tuân theo một phân phối xác suất được giả định","Các quan sát trong mẫu là độc lập và có cùng phân phối (i.i.d.)","Biến ngẫu nhiên biểu diễn các giá trị có thể có của dữ liệu","Phát biểu xác suất áp dụng cho từng quan sát một trong tập dữ liệu"]},{"on":17,"q":"What percentage of a data scientist's time can be spent on data cleaning?","o":[["A","10%"],["B","30%"],["C","60%"],["D","90%"]],"a":"C","t":"re","n":17,"vq":"Data scientist có thể dành bao nhiêu phần trăm thời gian cho việc làm sạch dữ liệu?","vo":["10%","30%","60%","90%"]},{"on":18,"q":"Which tool can be used to verify the robustness of machine learning models?","o":[["A","TensorFlow"],["B","Adversarial Robustness Toolbox"],["C","Scikit-learn"],["D","Keras"]],"a":"B","t":"re","n":18,"vq":"Công cụ nào có thể dùng để kiểm tra độ bền vững (robustness) của mô hình machine learning?","vo":["TensorFlow","Adversarial Robustness Toolbox","Scikit-learn","Keras"]},{"on":19,"q":"If you have data with a large number of features and you are sure that it will take some time to train and tune the model, which approach is LEAST likely to result in a speed improvement during grid-searching?","o":[["A","In your pipeline use variance thresholding to limit the number of features"],["B","Use the Shuffle and split form of cross-validation"],["C","Use a randomized grid search form of cross validation"],["D","Randomly subset the data"],["E","Use PCA to reduce the dimensionality of the data before training"]],"a":"B","t":"re","n":19,"vq":"Nếu dữ liệu có rất nhiều feature và bạn chắc rằng việc huấn luyện, tinh chỉnh sẽ tốn thời gian, cách nào ÍT có khả năng tăng tốc nhất khi grid-search?","vo":["Trong pipeline, dùng variance thresholding để giới hạn số feature","Dùng dạng cross-validation Shuffle and split","Dùng randomized grid search (tìm kiếm ngẫu nhiên) cho cross validation","Lấy ngẫu nhiên một tập con của dữ liệu","Dùng PCA để giảm số chiều dữ liệu trước khi huấn luyện"]},{"on":20,"q":"What is the purpose of the classification_report in sklearn?","o":[["A","To visualize data"],["B","To summarize model performance"],["C","To preprocess data"],["D","To train a model"]],"a":"B","t":"re","n":20,"vq":"classification_report trong sklearn dùng để làm gì?","vo":["Trực quan hóa dữ liệu","Tóm tắt hiệu năng của mô hình","Tiền xử lý dữ liệu","Huấn luyện mô hình"]},{"on":21,"q":"Gaussian distribution The Gaussian or Normal distribution is use heavily throughout statistics and data science. Lets assume scores for this assessment have a mean of 50% and a standard deviation of 20%. Represent these data with a Normal distribution What is the probability of observing a score >= 80? Use 50.0, 20.0, and 80 for your input values ```python import scipy.stats as stats def gaussian_distribution(loc_val, scale_val, cdf_val): \"\"\" INPUT: loc (mean of the distribution), scale (standard deviation of the distribution), and cdf values OUTPUT: determined probability \"\"\" //Code here? return probability ```","o":[["A","probability = 1 - stats.norm.cdf(cdf_val, loc=loc_val, scale=scale_val)"],["B","probability = stats.norm.cdf(cdf_val, loc=loc_val, scale=scale_val)"],["C","probability = 1 - stats.cdf(cdf_val, loc=loc_val, scale=scale_val)"],["D","probability = 1 - stats.norm(cdf_val, loc=loc_val, scale=scale_val)"]],"a":"A","t":"re","n":21,"vq":"Phân phối Gauss (phân phối chuẩn) được dùng rất nhiều trong thống kê và khoa học dữ liệu. Giả sử điểm bài kiểm tra có trung bình 50% và độ lệch chuẩn 20%. Biểu diễn dữ liệu bằng phân phối chuẩn: xác suất quan sát được điểm >= 80 là bao nhiêu? Dùng 50.0, 20.0 và 80 làm đầu vào (hàm gaussian_distribution(loc_val, scale_val, cdf_val) trả về probability).","vo":["probability = 1 - stats.norm.cdf(cdf_val, loc=loc_val, scale=scale_val)","probability = stats.norm.cdf(cdf_val, loc=loc_val, scale=scale_val)","probability = 1 - stats.cdf(cdf_val, loc=loc_val, scale=scale_val)","probability = 1 - stats.norm(cdf_val, loc=loc_val, scale=scale_val)"]},{"on":22,"q":"What does RMSE stand for?","o":[["A","Root Mean Square Error"],["B","Relative Mean Squared Error"],["C","Random Mean Square Evaluation"],["D","Root Mean Squared Evaluation"]],"a":"A","t":"re","n":22,"vq":"RMSE là viết tắt của gì?","vo":["Root Mean Square Error (căn bậc hai sai số bình phương trung bình)","Relative Mean Squared Error","Random Mean Square Evaluation","Root Mean Squared Evaluation"]},{"on":23,"q":"What is the primary purpose of the pyplot module in Matplotlib?","o":[["A","To create complex web applications"],["B","To provide a functional interface for simple interactive use"],["C","To manage data storage"],["D","To perform statistical analysis"]],"a":"B","t":"re","n":23,"vq":"Mục đích chính của module pyplot trong Matplotlib là gì?","vo":["Tạo ứng dụng web phức tạp","Cung cấp giao diện kiểu hàm (functional interface) để dùng tương tác đơn giản","Quản lý lưu trữ dữ liệu","Thực hiện phân tích thống kê"]},{"on":24,"q":"What type of supervised learning is used when predicting a real-valued outcome?","o":[["A","Classification"],["B","Regression"],["C","Clustering"],["D","Reinforcement Learning"]],"a":"B","t":"re","n":24,"vq":"Khi dự đoán một kết quả là số thực, ta dùng loại supervised learning nào?","vo":["Classification (phân loại)","Regression (hồi quy)","Clustering (phân cụm)","Reinforcement Learning"]},{"on":25,"q":"What file format does Kubernetes use to define resources for deployment?","o":[["A","JSON"],["B","XML"],["C","YAML"],["D","CSV"]],"a":"C","t":"re","n":25,"vq":"Kubernetes dùng định dạng file nào để định nghĩa tài nguyên khi triển khai?","vo":["JSON","XML","YAML","CSV"]},{"on":26,"q":"The .fit_transform method corresponds to which scikit-learn interface(s)?","o":[["A","Transformer, Estimator, Predictor"],["B","Transformer, Estimator"],["C","Estimator, Predictor"],["D","Transformer"],["E","Transformer, Predictor"]],"a":"B","t":"re","n":26,"vq":"Phương thức .fit_transform tương ứng với interface nào của scikit-learn?","vo":["Transformer, Estimator, Predictor","Transformer, Estimator","Estimator, Predictor","Transformer","Transformer, Predictor"]},{"on":27,"q":"Docker images are the basis of containers. It is possible to pull an image from the registry and ask the Docker client to run a container based on that image. Some images are official while many others are user defined.","o":[["A","True"],["B","False"]],"a":"A","t":"re","n":27,"vq":"Docker image là nền tảng của container. Có thể kéo (pull) một image từ registry và yêu cầu Docker client chạy container dựa trên image đó. Một số image là chính thức, nhiều image khác do người dùng tự định nghĩa.","vo":["Đúng","Sai"]},{"on":28,"q":"Thinking with the lens of the scientific process, what would your next steps be if you wanted to decide where to open the next store for your sled business?","o":[["A","Start pulling sales and other data to create a business viability assessment for Vermont"],["B","Gather more data and repeat the snowfall experiment"],["C","Gather different data say snowfall by county and repeat the experiment"],["D","Start a business viability assessment for all three states"]],"a":"ABC","t":"re","n":28,"vq":"Nhìn theo lăng kính của quy trình khoa học, bước tiếp theo của bạn là gì nếu muốn quyết định nơi mở cửa hàng tiếp theo cho doanh nghiệp bán xe trượt tuyết?","vo":["Bắt đầu lấy dữ liệu doanh số và dữ liệu khác để đánh giá tính khả thi kinh doanh ở Vermont","Thu thập thêm dữ liệu và lặp lại thí nghiệm về lượng tuyết rơi","Thu thập dữ liệu khác, ví dụ lượng tuyết theo hạt (county), rồi lặp lại thí nghiệm","Bắt đầu đánh giá tính khả thi kinh doanh cho cả ba bang"]},{"on":29,"q":"What happens if a pod fails in a Kubernetes deployment?","o":[["A","The deployment is deleted"],["B","A new pod is created to replace it"],["C","The application stops running"],["D","The kubelet is notified"]],"a":"B","t":"re","n":29,"vq":"Điều gì xảy ra nếu một pod bị lỗi trong một Kubernetes deployment?","vo":["Deployment bị xóa","Một pod mới được tạo ra để thay thế","Ứng dụng ngừng chạy","Kubelet được thông báo"]},{"on":30,"q":"A simple CNN that runs on all ten classes and uses all of the data obtains approximately what level of accuracy?","o":[["A","62-77%"],["B","78-83%"],["C","84-89%"],["D","90-94%"],["E","95-99%"]],"a":"A","t":"re","n":30,"vq":"Một CNN đơn giản chạy trên cả mười lớp và dùng toàn bộ dữ liệu đạt độ chính xác khoảng bao nhiêu?","vo":["62-77%","78-83%","84-89%","90-94%","95-99%"]},{"on":31,"q":"Though the emphasis may change, which two elements are both essential and common to all three process models we talked about?","o":[["A","prediction, recommendation"],["B","data mining, data cleaning"],["C","resolve the business question, feedback loops"],["D","testing, model deployment"]],"a":"C","t":"re","n":31,"vq":"Dù trọng tâm có thể thay đổi, hai yếu tố nào vừa thiết yếu vừa chung cho cả ba mô hình quy trình đã học?","vo":["dự đoán, gợi ý","khai phá dữ liệu, làm sạch dữ liệu","giải quyết câu hỏi kinh doanh, vòng phản hồi (feedback loops)","kiểm thử, triển khai mô hình"]},{"on":32,"q":"What is the role of Kube DNS in Kubernetes?","o":[["A","To manage the API server"],["B","To provide service discovery for pods"],["C","To monitor application health"],["D","To create YAML manifests"]],"a":"B","t":"re","n":32,"vq":"Vai trò của Kube DNS trong Kubernetes là gì?","vo":["Quản lý API server","Cung cấp service discovery (tìm dịch vụ) cho các pod","Giám sát tình trạng ứng dụng","Tạo các file YAML manifest"]},{"on":33,"q":"Your company is convinced it is time to change the nature of your companies core product and management has come to ask your advise. Which question DOES NOT exemplify scientific thinking in this situation?","o":[["A","Do we have any data like a corpus of customer feedback to support this decision?"],["B","Can we run an experiment like A/B testing to see if it helps support this decision?"],["C","Which members of leadership support this decision?"],["D","Have any other companies been successful making a comparable change?"]],"a":"C","t":"re","n":33,"vq":"Công ty bạn tin rằng đã đến lúc thay đổi sản phẩm cốt lõi, và ban quản lý hỏi ý kiến bạn. Câu hỏi nào KHÔNG thể hiện tư duy khoa học trong tình huống này?","vo":["Chúng ta có dữ liệu nào, như tập phản hồi của khách hàng, để hỗ trợ quyết định này không?","Có thể chạy thí nghiệm như A/B testing để xem có hỗ trợ quyết định này không?","Những thành viên lãnh đạo nào ủng hộ quyết định này?","Có công ty nào khác đã thành công khi thay đổi tương tự không?"]},{"on":34,"q":"Which of the following is least likely to be a use case for Docker containers?","o":[["A","Microservices: many loosely coupled and independently deployable services"],["B","DevOps/Data Engineers use containers as a common platform for many teams"],["C","Avoid install overhead with a Spark environment"],["D","Hybrid, multi-cloud portability for a machine learning model"],["E","Replacement for a standard virtual machine"]],"a":"E","t":"re","n":34,"vq":"Đâu ít có khả năng là một trường hợp sử dụng Docker container nhất?","vo":["Microservices: nhiều dịch vụ liên kết lỏng, triển khai độc lập","DevOps/Data Engineer dùng container làm nền tảng chung cho nhiều nhóm","Tránh công sức cài đặt môi trường Spark","Tính di động hybrid, multi-cloud cho một mô hình machine learning","Thay thế cho một máy ảo tiêu chuẩn"]},{"on":35,"q":"The Watson Visual Recognition service can only be accessed using an API key via Python or curl.","o":[["A","True"],["B","False"]],"a":"B","t":"re","n":35,"vq":"Dịch vụ Watson Visual Recognition chỉ có thể truy cập bằng API key qua Python hoặc curl.","vo":["Đúng","Sai"]},{"on":36,"q":"Which of the following are three services provided by IBM Watson OpenScale?","o":[["A","Automatic CSS-HTML Generation, Hyperparameter Tuning, Performance Metrics"],["B","Compliance, Cross Regional Availabilty, Automatic Backup"],["C","Drift Monitoring, Fairness, Explainability"],["D","General Artificial Intelligence, Time Travel, World Domination"]],"a":"C","t":"re","n":36,"vq":"Đâu là ba dịch vụ do IBM Watson OpenScale cung cấp?","vo":["Tự động sinh CSS-HTML, tinh chỉnh siêu tham số, chỉ số hiệu năng","Tuân thủ quy định, khả dụng đa vùng, sao lưu tự động","Giám sát drift, tính công bằng (fairness), khả năng giải thích (explainability)","Trí tuệ nhân tạo tổng quát, du hành thời gian, thống trị thế giới"]},{"on":37,"q":"Which of the following model is not an example of an ensemble approach to learning?","o":[["A","Decision tree"],["B","Random forest"],["C","Boosting"],["D","Model stacking"],["E","Gradient boosting"]],"a":"A","t":"re","n":37,"vq":"Mô hình nào KHÔNG phải ví dụ của cách học ensemble (kết hợp nhiều mô hình)?","vo":["Decision tree (cây quyết định)","Random forest","Boosting","Model stacking","Gradient boosting"]},{"on":38,"q":"Which of the following is NOT true about Python?","o":[["A","Python code can run in IPython and Jupyter notebooks"],["B","Python allows for the inclusion of comments and pseudocode to better organize code"],["C","Users can save py files with an editor then subsequently execute them from the command line"],["D","Base Python automatically parallelizes processing across cores when multiple cores are available"],["E","Python allows users to save multiple functions in a .py file then import those functions in a different file"]],"a":"D","t":"re","n":38,"vq":"Điều nào KHÔNG đúng về Python?","vo":["Code Python chạy được trong IPython và Jupyter notebook","Python cho phép thêm chú thích và mã giả để tổ chức code tốt hơn","Người dùng có thể lưu file .py bằng trình soạn thảo rồi chạy từ dòng lệnh","Python cơ bản tự động song song hóa xử lý trên nhiều lõi khi có sẵn nhiều lõi","Python cho phép lưu nhiều hàm trong một file .py rồi import ở file khác"]},{"on":39,"q":"What is the community package of the Docker Engine called?","o":[["A","docker-io"],["B","docker-ce"],["C","docker-compose"],["D","docker-toolbox"]],"a":"B","t":"re","n":39,"vq":"Gói cộng đồng (community package) của Docker Engine tên là gì?","vo":["docker-io","docker-ce","docker-compose","docker-toolbox"]},{"on":40,"q":"Which of the following is a common challenge when optimizing code for machine learning models?","o":[["A","Lack of available data"],["B","Difficulty in improving training time for large models"],["C","Inability to use multiple GPUs"],["D","Limited programming languages available"]],"a":"B","t":"re","n":40,"vq":"Đâu là khó khăn thường gặp khi tối ưu code cho mô hình machine learning?","vo":["Thiếu dữ liệu","Khó cải thiện thời gian huấn luyện cho mô hình lớn","Không dùng được nhiều GPU","Ít ngôn ngữ lập trình để chọn"]},{"on":41,"q":"Which command is used to install the Watson Developer Cloud Python SDK?","o":[["A","pip install ibm-watson"],["B","pip install --upgrade ibm-watson"],["C","install ibm-watson"],["D","upgrade ibm-watson"]],"a":"B","t":"re","n":41,"vq":"Lệnh nào dùng để cài Watson Developer Cloud Python SDK?","vo":["pip install ibm-watson","pip install --upgrade ibm-watson","install ibm-watson","upgrade ibm-watson"]},{"on":42,"q":"Which type of recommender system is readily available in Spark Machine learning?","o":[["A","Utility-based recommender systems"],["B","Collaborative-based recommender systems"],["C","Content-based recommender systems"],["D","Hybrid recommender systems"],["E","Demographics-based recommender systems"]],"a":"B","t":"re","n":42,"vq":"Loại hệ gợi ý (recommender system) nào có sẵn trong Spark Machine Learning?","vo":["Hệ gợi ý dựa trên tiện ích (utility-based)","Hệ gợi ý cộng tác (collaborative)","Hệ gợi ý dựa trên nội dung (content-based)","Hệ gợi ý lai (hybrid)","Hệ gợi ý dựa trên nhân khẩu học (demographics)"]},{"on":43,"q":"Which of the following is NOT a feature of Plotly?","o":[["A","Creating interactive plots"],["B","Accessing from a Python notebook"],["C","Generating static images only"],["D","Offering unique chart types like contour plots"]],"a":"C","t":"re","n":43,"vq":"Đâu KHÔNG phải là tính năng của Plotly?","vo":["Tạo biểu đồ tương tác","Truy cập từ Python notebook","Chỉ tạo được ảnh tĩnh","Cung cấp loại biểu đồ đặc biệt như contour plot"]},{"on":44,"q":"Which of the following classifiers is inherently designed for multiclass classification?","o":[["A","Linear Regression"],["B","Naive Bayes"],["C","K-Means Clustering"],["D","Decision Trees (in binary mode)"]],"a":"B","t":"re","n":44,"vq":"Bộ phân loại nào vốn được thiết kế cho phân loại nhiều lớp (multiclass)?","vo":["Linear Regression","Naive Bayes","K-Means Clustering","Decision Trees (ở chế độ nhị phân)"]},{"on":45,"q":"Which of the following is NOT a type of interface in scikit-learn?","o":[["A","Transformer interface"],["B","Estimator interface"],["C","Predictor interface"],["D","Classifier interface"]],"a":"D","t":"re","n":45,"vq":"Đâu KHÔNG phải là một loại interface trong scikit-learn?","vo":["Transformer interface","Estimator interface","Predictor interface","Classifier interface"]},{"on":46,"q":"What is a poisoning attack?","o":[["A","An attack that occurs during model deployment"],["B","An attack that injects malicious data into the training set"],["C","An attack that modifies the model's architecture"],["D","An attack that occurs only at test time"]],"a":"B","t":"re","n":46,"vq":"Tấn công đầu độc (poisoning attack) là gì?","vo":["Tấn công xảy ra khi triển khai mô hình","Tấn công chèn dữ liệu độc hại vào tập huấn luyện","Tấn công sửa đổi kiến trúc của mô hình","Tấn công chỉ xảy ra ở thời điểm kiểm thử"]},{"on":47,"q":"AAVAIL Management has described their needs to you in the language of business. How would you describe this project in the language of Data Science?","o":[["A","Recommender system"],["B","A/B Testing"],["C","Dimensionality Reduction"],["D","Regression Analysis"],["E","Unsupervised Learning"],["F","Classification Analysis"]],"a":"F","t":"re","n":47,"vq":"Ban quản lý AAVAIL đã mô tả nhu cầu bằng ngôn ngữ kinh doanh. Bạn sẽ mô tả dự án này bằng ngôn ngữ Data Science như thế nào?","vo":["Hệ gợi ý (recommender system)","A/B Testing","Giảm số chiều (dimensionality reduction)","Phân tích hồi quy","Học không giám sát","Phân tích phân loại (classification)"]},{"on":48,"q":"There are many ways to carry out statistical inference. Which one method of the following is NOT used to compute estimates in the context of statistical inference.","o":[["A","Null Hypothesis Significance Testing (NHST)"],["B","Maximum Likelihood Estimation (MLE)"],["C","Markov Chain Monte Carlo (MCMC)"],["D","Expectation Maximization (EM)"],["E","Simulation via Permutations"]],"a":"A","t":"re","n":48,"vq":"Có nhiều cách để suy luận thống kê. Phương pháp nào sau đây KHÔNG dùng để tính các ước lượng trong suy luận thống kê?","vo":["Kiểm định giả thuyết không (NHST)","Ước lượng hợp lý cực đại (MLE)","Markov Chain Monte Carlo (MCMC)","Expectation Maximization (EM)","Mô phỏng bằng hoán vị (permutation)"]},{"on":49,"q":"What is a key advantage of using NoSQL databases?","o":[["A","They impose a strict schema on data"],["B","They handle messy data better than relational databases"],["C","They are only suitable for small datasets"],["D","They require complex SQL queries"]],"a":"B","t":"re","n":49,"vq":"Lợi thế chính của cơ sở dữ liệu NoSQL là gì?","vo":["Áp đặt lược đồ (schema) chặt chẽ lên dữ liệu","Xử lý dữ liệu lộn xộn tốt hơn cơ sở dữ liệu quan hệ","Chỉ phù hợp với tập dữ liệu nhỏ","Cần truy vấn SQL phức tạp"]},{"on":50,"q":"What is the purpose of logging in model performance monitoring?","o":[["A","To increase the size of the dataset"],["B","To track changes and identify performance issues"],["C","To improve the user interface"],["D","To reduce computational costs"]],"a":"B","t":"re","n":50,"vq":"Mục đích của việc ghi log khi giám sát hiệu năng mô hình là gì?","vo":["Tăng kích thước tập dữ liệu","Theo dõi thay đổi và phát hiện vấn đề về hiệu năng","Cải thiện giao diện người dùng","Giảm chi phí tính toán"]},{"on":1,"q":"Which of the following best describes multiclass classification?","o":[["A","Each sample can have multiple labels."],["B","Each sample is assigned to only one label."],["C","It is limited to two classes only."],["D","It does not require any evaluation metrics."]],"a":"B","t":"feR","n":51,"vq":"Mô tả nào đúng nhất về phân loại nhiều lớp (multiclass)?","vo":["Mỗi mẫu có thể có nhiều nhãn.","Mỗi mẫu chỉ được gán đúng một nhãn.","Chỉ giới hạn ở hai lớp.","Không cần chỉ số đánh giá nào."]},{"on":2,"q":"Which of the following techniques is commonly used to address class imbalance?","o":[["A","Over-sampling"],["B","Under-sampling"],["C","Both A and B"],["D","None of the above"]],"a":"C","t":"feR","n":52,"vq":"Kỹ thuật nào thường dùng để xử lý mất cân bằng lớp (class imbalance)?","vo":["Over-sampling (tăng mẫu)","Under-sampling (giảm mẫu)","Cả A và B","Không phương án nào"]},{"on":3,"q":"Which list contains one or more elements that were presented as non-essential when creating a logging system to monitor the performance of a machine learning model that has been deployed.","o":[["A","request_type, input data"],["B","model_version_number, timestamp"],["C","predictions/recommendations, timestamp"],["D","input_data_summary, runtime"]],"a":"A","t":"feR","n":53,"vq":"Danh sách nào chứa ít nhất một yếu tố được xem là không thiết yếu khi xây dựng hệ thống log để giám sát hiệu năng của mô hình machine learning đã triển khai?","vo":["request_type, input data","model_version_number, timestamp","predictions/recommendations, timestamp","input_data_summary, runtime"]},{"on":4,"q":"During which phase of the design thinking process does AAVAIL move to define challenges?","o":[["A","Empathize"],["B","Define"],["C","Ideate"],["D","Prototype"]],"a":"B","t":"feR","n":54,"vq":"AAVAIL chuyển sang xác định các thách thức trong giai đoạn nào của quy trình design thinking?","vo":["Empathize (thấu cảm)","Define (xác định)","Ideate (lên ý tưởng)","Prototype (làm mẫu thử)"]},{"on":5,"q":"Which of the following was not discussed as a tunable parameter of a neural network?","o":[["A","Hardware availability"],["B","Activation functions: sigmoid, tanh, softmax, ReLU, leaky ReLU"],["C","Regularization techniques: weight decay, early stopping, dropout"],["D","Training method: Loss function, learning rate, batch size, number of epochs"],["E","Structure: the number of hidden layers, the number of nodes in each layer"]],"a":"A","t":"feR","n":55,"vq":"Yếu tố nào KHÔNG được nêu là tham số có thể tinh chỉnh của mạng nơ-ron?","vo":["Phần cứng có sẵn","Hàm kích hoạt: sigmoid, tanh, softmax, ReLU, leaky ReLU","Kỹ thuật regularization: weight decay, early stopping, dropout","Cách huấn luyện: hàm loss, learning rate, batch size, số epoch","Cấu trúc: số lớp ẩn, số node mỗi lớp"]},{"on":6,"q":"Which of the following best describes Continuous Deployment?","o":[["A","Manual deployments of software"],["B","Automated deployments of software"],["C","Merging changes infrequently"],["D","Extensive testing before deployment"]],"a":"B","t":"feR","n":56,"vq":"Mô tả nào đúng nhất về Continuous Deployment (triển khai liên tục)?","vo":["Triển khai phần mềm thủ công","Triển khai phần mềm tự động","Gộp thay đổi không thường xuyên","Kiểm thử rất nhiều trước khi triển khai"]},{"on":7,"q":"Why is it important to ensure that minimally required data is available?","o":[["A","To reduce the size of the data set"],["B","To monitor model performance and debug issues"],["C","To make data collection easier"],["D","To avoid using log files"]],"a":"B","t":"feR","n":57,"vq":"Vì sao cần bảo đảm có đủ dữ liệu tối thiểu cần thiết?","vo":["Để giảm kích thước tập dữ liệu","Để giám sát hiệu năng mô hình và gỡ lỗi","Để việc thu thập dữ liệu dễ hơn","Để không phải dùng file log"]},{"on":8,"q":"Where should you store your API key and sensitive information?","o":[["A","In a publicly accessible file"],["B","On a machine you trust in a secure file"],["C","In a shared document"],["D","In the cloud without encryption"]],"a":"B","t":"feR","n":58,"vq":"Bạn nên lưu API key và thông tin nhạy cảm ở đâu?","vo":["Trong một file ai cũng truy cập được","Trong một file bảo mật trên máy bạn tin cậy","Trong một tài liệu dùng chung","Trên cloud mà không mã hóa"]},{"on":9,"q":"When training a custom classifier in Watson Visual Recognition the negative images should be:","o":[["A","As visually similar as possible to the positive images"],["B","Background images without the positive images"],["C","As random as possible to establish a background"],["D","Randomly generated from the positive images"],["E","Visually distinct from the positive images"]],"a":"A","t":"feR","n":59,"vq":"Khi huấn luyện bộ phân loại tùy chỉnh trong Watson Visual Recognition, ảnh âm (negative images) nên là:","vo":["Giống ảnh dương về hình ảnh nhiều nhất có thể","Ảnh nền không có đối tượng của ảnh dương","Càng ngẫu nhiên càng tốt để tạo nền","Sinh ngẫu nhiên từ ảnh dương","Khác biệt rõ về hình ảnh so với ảnh dương"]},{"on":10,"q":"You may only pass a pickle file to save your model in the your Watson Machine Learning library.","o":[["A","True"],["B","False"]],"a":"B","t":"feR","n":60,"vq":"Bạn chỉ có thể truyền file pickle để lưu mô hình trong thư viện Watson Machine Learning.","vo":["Đúng","Sai"]},{"on":11,"q":"Which of the following is a method used for topic modeling?","o":[["A","Principal Component Analysis (PCA)"],["B","Latent Dirichlet Allocation (LDA)"],["C","Support Vector Machines (SVM)"],["D","K-Means Clustering"]],"a":"B","t":"feR","n":61,"vq":"Phương pháp nào được dùng cho topic modeling?","vo":["Principal Component Analysis (PCA)","Latent Dirichlet Allocation (LDA)","Support Vector Machines (SVM)","K-Means Clustering"]},{"on":12,"q":"What is the purpose of the spark-submit command?","o":[["A","To create a Spark cluster"],["B","To submit applications to a Spark cluster"],["C","To monitor Spark jobs"],["D","To install Spark"]],"a":"B","t":"feR","n":62,"vq":"Lệnh spark-submit dùng để làm gì?","vo":["Tạo một Spark cluster","Gửi ứng dụng lên một Spark cluster","Giám sát các job Spark","Cài đặt Spark"]},{"on":13,"q":"What is a potential consequence of software changes on model performance?","o":[["A","Improved accuracy"],["B","Performance drift"],["C","Increased training time"],["D","No impact at all"]],"a":"B","t":"feR","n":63,"vq":"Thay đổi phần mềm có thể gây hậu quả gì cho hiệu năng mô hình?","vo":["Độ chính xác tăng","Hiệu năng bị trôi (performance drift)","Thời gian huấn luyện tăng","Không ảnh hưởng gì"]},{"on":14,"q":"What is the primary purpose of Natural Language Processing (NLP)?","o":[["A","To create visual content"],["B","To analyze and understand human language"],["C","To develop hardware components"],["D","To manage databases"]],"a":"B","t":"feR","n":64,"vq":"Mục đích chính của Xử lý ngôn ngữ tự nhiên (NLP) là gì?","vo":["Tạo nội dung hình ảnh","Phân tích và hiểu ngôn ngữ của con người","Phát triển linh kiện phần cứng","Quản lý cơ sở dữ liệu"]},{"on":15,"q":"Which types of programming tasks best describes what you are expected to already have some familiarity with before beginning this course?","o":[["A","dashboarding, high performance computing, and code profiling"],["B","numeric computing, data munging, data visualization and data modeling"],["C","convex optimization, python programming, statistical programming"],["D","continuous integration, linear programming, and data exploration"]],"a":"B","t":"feR","n":65,"vq":"Nhóm công việc lập trình nào mô tả đúng nhất những gì bạn cần đã quen trước khi học khóa này?","vo":["làm dashboard, tính toán hiệu năng cao, profiling code","tính toán số, xử lý dữ liệu (data munging), trực quan hóa và mô hình hóa dữ liệu","tối ưu lồi, lập trình Python, lập trình thống kê","tích hợp liên tục, quy hoạch tuyến tính, khám phá dữ liệu"]},{"on":16,"q":"Which of the following is a common task during the \"Define\" stage?","o":[["A","Data collection"],["B","Data cleaning and preliminary exploratory data analysis"],["C","Model training"],["D","Business opportunity identification"]],"a":"D","t":"feR","n":66,"vq":"Đâu là công việc thường gặp trong giai đoạn \"Define\"?","vo":["Thu thập dữ liệu","Làm sạch dữ liệu và phân tích khám phá (EDA) sơ bộ","Huấn luyện mô hình","Xác định cơ hội kinh doanh"]},{"on":17,"q":"Which of the following is NOT a recommended tool for optimizing code?","o":[["A","Cython"],["B","mpi4py"],["C","TensorBoard"],["D","ipyparallel"]],"a":"C","t":"feR","n":67,"vq":"Đâu KHÔNG phải là công cụ được khuyên dùng để tối ưu code?","vo":["Cython","mpi4py","TensorBoard","ipyparallel"]},{"on":18,"q":"A typical convolutional neural network is constructed using a combination of convolutional, pooling and dense layers.","o":[["A","True"],["B","False"]],"a":"A","t":"feR","n":68,"vq":"Một mạng CNN điển hình được xây từ sự kết hợp các lớp convolution, pooling và dense.","vo":["Đúng","Sai"]},{"on":19,"q":"Which method can be used to compare distributions of data?","o":[["A","Linear regression"],["B","Kullback-Leibler divergence"],["C","Decision trees"],["D","Neural networks"]],"a":"B","t":"feR","n":69,"vq":"Phương pháp nào dùng để so sánh các phân phối dữ liệu?","vo":["Hồi quy tuyến tính","Kullback-Leibler divergence","Cây quyết định","Mạng nơ-ron"]},{"on":20,"q":"In which situation would you most strongly consider MAE over RMSE as a regression metric?","o":[["A","where we would like to interpret the error metric in terms of the original units"],["B","like predicting daily temperature where we expect a small range of values"],["C","like predicting time to failure for a machine where we expect a long tailed distribution of values"],["D","like predicting the category or topic associated with a document"],["E","where we would like to interpret the error metric as a squared version of the original units"]],"a":"C","t":"feR","n":70,"vq":"Trong tình huống nào bạn nên cân nhắc mạnh việc dùng MAE thay vì RMSE làm chỉ số hồi quy?","vo":["Khi muốn diễn giải sai số theo đơn vị gốc","Như dự đoán nhiệt độ hằng ngày, khi giá trị nằm trong khoảng hẹp","Như dự đoán thời gian đến khi máy hỏng, khi giá trị có phân phối đuôi dài","Như dự đoán chủ đề của một văn bản","Khi muốn diễn giải sai số theo dạng bình phương của đơn vị gốc"]},{"on":21,"q":"What does the --executor-memory option specify in the spark-submit command?","o":[["A","The amount of memory allocated to the driver"],["B","The amount of memory allocated to each executor"],["C","The total memory for the Spark application"],["D","The memory required for the script"]],"a":"B","t":"feR","n":71,"vq":"Tùy chọn --executor-memory trong lệnh spark-submit quy định điều gì?","vo":["Lượng bộ nhớ cấp cho driver","Lượng bộ nhớ cấp cho mỗi executor","Tổng bộ nhớ của ứng dụng Spark","Bộ nhớ script cần"]},{"on":22,"q":"Which file format is commonly used for storing structured data in a tabular format?","o":[["A","JSON"],["B","XML"],["C","CSV"],["D","TXT"]],"a":"C","t":"feR","n":72,"vq":"Định dạng file nào thường dùng để lưu dữ liệu có cấu trúc dạng bảng?","vo":["JSON","XML","CSV","TXT"]},{"on":23,"q":"Which of the following is not an example of a variant/application of gradient decent that we have covered?","o":[["A","batch gradient descent"],["B","mini-batch gradient descent"],["C","regularized gradient decent"],["D","stochastic gradient descent"],["E","gradient descent applied to regression"]],"a":"C","t":"feR","n":73,"vq":"Đâu KHÔNG phải là biến thể/ứng dụng của gradient descent đã học?","vo":["batch gradient descent","mini-batch gradient descent","regularized gradient descent","stochastic gradient descent","gradient descent áp dụng cho hồi quy"]},{"on":24,"q":"Which of the following can lead to sampling bias?","o":[["A","Using a larger dataset"],["B","Under-representing certain subgroups in the data"],["C","Increasing the number of features"],["D","Using cross-validation"]],"a":"B","t":"feR","n":74,"vq":"Điều nào có thể gây sai lệch lấy mẫu (sampling bias)?","vo":["Dùng tập dữ liệu lớn hơn","Một số nhóm con bị đại diện quá ít trong dữ liệu","Tăng số lượng feature","Dùng cross-validation"]},{"on":25,"q":"Lets imagine there is a start-up that has a speech-to-text service that incorporates gestures and body language into its output. They offer annotated meeting reports as a product and customers are generally very satisfied, but sales to new customers tend to be very slow to acquire. Which of the following business opportunities should be the highest priority?","o":[["A","Develop and delivery new products to existing customers"],["B","Develop new products and target new customers"],["C","Use customer segmentation and/or market analysis to help marketing with new customers"],["D","Use customer segmentation and/or market analysis to move into a different market"]],"a":"C","t":"feR","n":75,"vq":"Giả sử một start-up có dịch vụ chuyển giọng nói thành văn bản, kết hợp cả cử chỉ và ngôn ngữ cơ thể. Họ bán báo cáo cuộc họp có chú thích; khách hàng nhìn chung rất hài lòng nhưng việc có khách hàng mới rất chậm. Cơ hội kinh doanh nào nên ưu tiên cao nhất?","vo":["Phát triển và cung cấp sản phẩm mới cho khách hàng hiện tại","Phát triển sản phẩm mới và nhắm khách hàng mới","Dùng phân khúc khách hàng và/hoặc phân tích thị trường để giúp marketing tiếp cận khách hàng mới","Dùng phân khúc khách hàng và/hoặc phân tích thị trường để chuyển sang thị trường khác"]},{"on":26,"q":"Which of the following best describes the quality of data?","o":[["A","It only refers to the data collection methods."],["B","It includes both the observations and the maturity of the data."],["C","It is irrelevant to project success."],["D","It is solely determined by the data storage system."]],"a":"B","t":"feR","n":76,"vq":"Mô tả nào đúng nhất về chất lượng dữ liệu?","vo":["Chỉ nói về cách thu thập dữ liệu.","Bao gồm cả các quan sát và độ hoàn thiện (maturity) của dữ liệu.","Không liên quan đến thành công của dự án.","Chỉ do hệ thống lưu trữ dữ liệu quyết định."]},{"on":27,"q":"Which tasks should be included in a data ingestion pipeline? (Choose one or more)","o":[["A","Account for missing data, faulty data, repeated observations and other data integrity issues"],["B","Ensure that expected data is returned given a specific set of parameters"],["C","Ensure that an expected format is returned"],["D","Ensure that models produce expected results"]],"a":"ABC","t":"feR","n":77,"vq":"Pipeline nạp dữ liệu (data ingestion) nên gồm những việc nào? (chọn một hoặc nhiều)","vo":["Xử lý dữ liệu thiếu, dữ liệu lỗi, quan sát lặp lại và các vấn đề toàn vẹn dữ liệu khác","Bảo đảm trả về đúng dữ liệu mong đợi với một bộ tham số cụ thể","Bảo đảm trả về đúng định dạng mong đợi","Bảo đảm mô hình cho ra kết quả như mong đợi"]},{"on":28,"q":"Which of the following is a common use case for NLP in large enterprises?","o":[["A","Managing financial transactions"],["B","Processing and analyzing customer feedback"],["C","Designing physical products"],["D","Conducting scientific experiments"]],"a":"B","t":"feR","n":78,"vq":"Đâu là trường hợp sử dụng NLP phổ biến trong doanh nghiệp lớn?","vo":["Quản lý giao dịch tài chính","Xử lý và phân tích phản hồi của khách hàng","Thiết kế sản phẩm vật lý","Tiến hành thí nghiệm khoa học"]},{"on":29,"q":"If we continue to add GPUs or other computational resources, the time it takes to train a model will always continue to decrease.","o":[["A","True"],["B","False"]],"a":"B","t":"feR","n":79,"vq":"Nếu tiếp tục thêm GPU hoặc tài nguyên tính toán khác, thời gian huấn luyện mô hình sẽ luôn tiếp tục giảm.","vo":["Đúng","Sai"]},{"on":30,"q":"What does a Docker container include?","o":[["A","Only the application code"],["B","Code, runtime libraries, and a private filesystem"],["C","Only the operating system"],["D","Only the database"]],"a":"B","t":"feR","n":80,"vq":"Một Docker container gồm những gì?","vo":["Chỉ có code ứng dụng","Code, thư viện runtime và một hệ thống file riêng","Chỉ có hệ điều hành","Chỉ có cơ sở dữ liệu"]},{"on":31,"q":"Which of the following is NOT normally a part of the EDA process","o":[["A","Visual summaries of the data"],["B","Connecting the data to the business opportunity"],["C","Communication to stakeholders"],["D","Predictive linear or logistic regression"]],"a":"D","t":"feR","n":81,"vq":"Đâu KHÔNG thường là một phần của quy trình EDA?","vo":["Tóm tắt dữ liệu bằng hình ảnh","Liên hệ dữ liệu với cơ hội kinh doanh","Trao đổi với các bên liên quan","Hồi quy tuyến tính hoặc logistic để dự đoán"]},{"on":32,"q":"Which statement best describes why visualization of topics can have an impact on the business opportunity?","o":[["A","Because sharing with domain experts might enable topic-specific feature engineering"],["B","Because visual inspection can help choose the number of topics"],["C","Because we are able to see the top words with each topic"],["D","Because we are able to see the relative importance of each topic across the corpus"],["E","Because domain experts can visually inspect the validity of the topics"]],"a":"A","t":"feR","n":82,"vq":"Phát biểu nào giải thích đúng nhất vì sao trực quan hóa các topic có thể tác động đến cơ hội kinh doanh?","vo":["Vì chia sẻ với chuyên gia lĩnh vực có thể giúp tạo feature theo từng topic","Vì quan sát trực quan giúp chọn số lượng topic","Vì ta thấy được các từ hàng đầu của mỗi topic","Vì ta thấy được mức độ quan trọng tương đối của từng topic trong toàn bộ tập văn bản","Vì chuyên gia lĩnh vực có thể kiểm tra trực quan tính hợp lý của các topic"]},{"on":33,"q":"What is the purpose of Exploratory Data Analysis (EDA)?","o":[["A","To clean the data"],["B","To create summaries and visualizations of the data"],["C","To build predictive models"],["D","To gather raw data"]],"a":"B","t":"feR","n":83,"vq":"Mục đích của Phân tích dữ liệu khám phá (EDA) là gì?","vo":["Làm sạch dữ liệu","Tạo các bản tóm tắt và trực quan hóa dữ liệu","Xây dựng mô hình dự đoán","Thu thập dữ liệu thô"]},{"on":34,"q":"Which component is responsible for ensuring that applications are healthy and running in worker nodes?","o":[["A","Kubernetes Master"],["B","Kubelet"],["C","API Server"],["D","Deployment"]],"a":"B","t":"feR","n":84,"vq":"Thành phần nào chịu trách nhiệm bảo đảm ứng dụng khỏe mạnh và đang chạy trên các worker node?","vo":["Kubernetes Master","Kubelet","API Server","Deployment"]},{"on":35,"q":"What is emphasized as important when carrying out data visualization in an enterprise context?","o":[["A","Speed of execution"],["B","Reproducibility and communication"],["C","Complexity of models"],["D","Use of advanced algorithms"]],"a":"B","t":"feR","n":85,"vq":"Điều gì được nhấn mạnh là quan trọng khi trực quan hóa dữ liệu trong môi trường doanh nghiệp?","vo":["Tốc độ thực thi","Khả năng tái lập (reproducibility) và truyền đạt","Độ phức tạp của mô hình","Dùng thuật toán tiên tiến"]},{"on":36,"q":"A Spark cluster is generally managed using a Docker container and a YAML file.","o":[["A","True"],["B","False"]],"a":"B","t":"feR","n":86,"vq":"Một Spark cluster thường được quản lý bằng một Docker container và một file YAML.","vo":["Đúng","Sai"]},{"on":37,"q":"What is a common approach used by classifiers that default to a one-vs-all strategy?","o":[["A","A single classifier is trained for all classes."],["B","A different classifier is trained for each label."],["C","All classes are treated as one single class."],["D","It is not applicable to multiclass classification."]],"a":"B","t":"feR","n":87,"vq":"Các bộ phân loại mặc định dùng chiến lược one-vs-all thường làm theo cách nào?","vo":["Huấn luyện một bộ phân loại duy nhất cho mọi lớp.","Huấn luyện một bộ phân loại riêng cho mỗi nhãn.","Coi mọi lớp là một lớp duy nhất.","Không áp dụng được cho phân loại nhiều lớp."]},{"on":38,"q":"What is Port Forwarding in Docker?","o":[["A","The process of creating a data file on the local computer that persists after the container is closed"],["B","Sending one container to multiple nodes on a multicloud environment"],["C","Allowing data to be passed in and out of a docker container and controlling which applications can do this"],["D","Building one Docker image using another docker image as a template"]],"a":"C","t":"feR","n":88,"vq":"Port Forwarding trong Docker là gì?","vo":["Tạo file dữ liệu trên máy cục bộ vẫn còn sau khi đóng container","Gửi một container tới nhiều node trong môi trường multicloud","Cho phép dữ liệu đi vào và ra khỏi docker container, và kiểm soát ứng dụng nào được làm việc này","Xây một Docker image bằng cách dùng image khác làm mẫu"]},{"on":39,"q":"In a confusion matrix, what does True Positive (TP) represent?","o":[["A","Correctly predicted negative cases"],["B","Incorrectly predicted positive cases"],["C","Correctly predicted positive cases"],["D","Incorrectly predicted negative cases"]],"a":"C","t":"feR","n":89,"vq":"Trong ma trận nhầm lẫn, True Positive (TP) biểu thị điều gì?","vo":["Các trường hợp âm được dự đoán đúng","Các trường hợp dương bị dự đoán sai","Các trường hợp dương được dự đoán đúng","Các trường hợp âm bị dự đoán sai"]},{"on":40,"q":"What does a deployment in Kubernetes manage?","o":[["A","The API server"],["B","The desired state of applications"],["C","The health of worker nodes"],["D","The network configuration"]],"a":"B","t":"feR","n":90,"vq":"Một deployment trong Kubernetes quản lý điều gì?","vo":["API server","Trạng thái mong muốn (desired state) của ứng dụng","Tình trạng của các worker node","Cấu hình mạng"]},{"on":41,"q":"Which of the following best describes the focus of this course?","o":[["A","Strict adherence to a specific process model"],["B","Incorporating best practices into the workflow"],["C","Learning only from data science literature"],["D","Avoiding any structured approach"]],"a":"B","t":"feR","n":91,"vq":"Mô tả nào đúng nhất về trọng tâm của khóa học này?","vo":["Tuân thủ nghiêm ngặt một mô hình quy trình cụ thể","Đưa các thực hành tốt nhất (best practices) vào quy trình làm việc","Chỉ học từ tài liệu khoa học dữ liệu","Tránh mọi cách tiếp cận có cấu trúc"]},{"on":42,"q":"A data scientist at Company Z sorted the survey responses by whether the respondents used Product 1 or Product 2 and then compiled their ages: ```python p1_ages = [25., 32., 20., 18., 28., 32., 31., 19., 34., 34., 23., 29., 17., 23., 25., 31., 32., 29., 29., 24., 22., 28., 26., 24., 23.] p2_ages = [20., 25., 27., 19., 22., 26., 24., 27., 24., 20., 25., 28., 18., 19., 23., 28., 19., 19., 19., 25., 29., 26., 23., 23., 22.] ``` Of the hypothesis test discussed in these contents what one is the most appropriate for testing the following hypothesis? There is no age difference, on average, between the users of product 1 and the users of product 2","o":[["A","A 1-sample t-test"],["B","A 2-sample t-test assuming equal variance"],["C","Z-Test with continuity correction"],["D","A 2-sample unequal variances t-test"],["E","Binomial Test"]],"a":"D","t":"feR","n":92,"vq":"Một data scientist ở Công ty Z chia câu trả lời khảo sát theo việc người trả lời dùng Sản phẩm 1 hay Sản phẩm 2, rồi tổng hợp tuổi của họ (hai danh sách p1_ages và p2_ages, mỗi danh sách 25 giá trị). Trong các kiểm định đã học, kiểm định nào phù hợp nhất để kiểm tra giả thuyết: không có khác biệt về tuổi trung bình giữa người dùng sản phẩm 1 và sản phẩm 2?","vo":["Kiểm định t một mẫu","Kiểm định t hai mẫu giả định phương sai bằng nhau","Kiểm định Z có hiệu chỉnh liên tục","Kiểm định t hai mẫu với phương sai không bằng nhau","Kiểm định nhị thức"]},{"on":43,"q":"What is the primary goal of the \"Empathize\" stage in the data science process?","o":[["A","To gather data"],["B","To understand business opportunities"],["C","To clean the data"],["D","To build a model"]],"a":"B","t":"feR","n":93,"vq":"Mục tiêu chính của giai đoạn \"Empathize\" trong quy trình khoa học dữ liệu là gì?","vo":["Thu thập dữ liệu","Hiểu các cơ hội kinh doanh","Làm sạch dữ liệu","Xây dựng mô hình"]},{"on":44,"q":"Which of the following lists contains one or more references to a technology that is not a specific python package used to speed up and improve the performance of python code?","o":[["A","py-cuda, Cython"],["B","multiprocessing, mpi4py"],["C","subprocessing, symmetric-multiprocessing"],["D","threading, ipyparallel"]],"a":"C","t":"feR","n":94,"vq":"Danh sách nào có ít nhất một mục KHÔNG phải là gói Python cụ thể dùng để tăng tốc và cải thiện hiệu năng code Python?","vo":["py-cuda, Cython","multiprocessing, mpi4py","subprocessing, symmetric-multiprocessing","threading, ipyparallel"]},{"on":45,"q":"Which of the following statements does not describe valid use case for dimensionality reduction?","o":[["A","Principal components analysis to process images used in classification."],["B","Non-negative matrix factorization to resolve topics from a corpus of words."],["C","t-distributed stochastic neighbor embedding to visualize the results of a clustering algorithm."],["D","Using an ANOVA to select a subset of features"],["E","Down-sampling of the majority class"]],"a":"E","t":"feR","n":95,"vq":"Phát biểu nào KHÔNG mô tả một trường hợp sử dụng hợp lệ của giảm số chiều?","vo":["Dùng PCA để xử lý ảnh trong bài toán phân loại.","Dùng phân rã ma trận không âm (NMF) để tìm topic từ tập văn bản.","Dùng t-SNE để trực quan hóa kết quả phân cụm.","Dùng ANOVA để chọn một tập con feature","Giảm mẫu (down-sampling) lớp chiếm đa số"]},{"on":46,"q":"What is the principal reason to create a virtual environment before creating your model locally?","o":[["A","Because all models should have their own virtual environment"],["B","Because it will ensure that the most recent packages are used"],["C","Because virtual environments can be containerized easily"],["D","Because the Python client for Watson Machine Learning has specific dependencies"],["E","Because it ensures that locally created/trained models are compatible with Watson Machine Learning"]],"a":"E","t":"feR","n":96,"vq":"Lý do chính để tạo môi trường ảo (virtual environment) trước khi xây mô hình trên máy cục bộ là gì?","vo":["Vì mọi mô hình nên có môi trường ảo riêng","Vì nó bảo đảm dùng gói phiên bản mới nhất","Vì môi trường ảo dễ đóng gói thành container","Vì client Python của Watson Machine Learning có các phụ thuộc riêng","Vì nó bảo đảm mô hình tạo/huấn luyện cục bộ tương thích với Watson Machine Learning"]},{"on":47,"q":"What does ETL stand for in data processing?","o":[["A","Extract, Transform, Load"],["B","Evaluate, Test, Load"],["C","Extract, Transfer, Load"],["D","Evaluate, Transform, Load"]],"a":"A","t":"feR","n":97,"vq":"ETL trong xử lý dữ liệu là viết tắt của gì?","vo":["Extract, Transform, Load (trích xuất, biến đổi, nạp)","Evaluate, Test, Load","Extract, Transfer, Load","Evaluate, Transform, Load"]},{"on":48,"q":"Which tool is mentioned as an industry standard in the Python ecosystem for data science?","o":[["A","RStudio"],["B","Jupyter notebooks"],["C","Spyder"],["D","Tableau"]],"a":"B","t":"feR","n":98,"vq":"Công cụ nào được nhắc đến là chuẩn công nghiệp trong hệ sinh thái Python cho khoa học dữ liệu?","vo":["RStudio","Jupyter notebooks","Spyder","Tableau"]},{"on":49,"q":"Cross-validation along with train-test splits are critical tools to help ensure our models are well calibrated for unseen data","o":[["A","True"],["B","False"]],"a":"A","t":"feR","n":99,"vq":"Cross-validation cùng với chia train-test là công cụ quan trọng giúp bảo đảm mô hình được hiệu chỉnh tốt cho dữ liệu chưa thấy.","vo":["Đúng","Sai"]},{"on":50,"q":"In the design thinking process, what phase are team members currently working on?","o":[["A","Ideate"],["B","Prototype"],["C","Empathize"],["D","Test"]],"a":"C","t":"feR","n":100,"vq":"Trong quy trình design thinking, các thành viên nhóm hiện đang làm ở giai đoạn nào?","vo":["Ideate","Prototype","Empathize","Test"]}];const QEXT=[{"on":1,"q":"What is the purpose of the classification_report in sklearn?","o":[["A","To visualize data"],["B","To summarize model performance"],["C","To preprocess data"],["D","To train a model"]],"a":"B","t":"sp","note":"khớp với Câu 20 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":1,"vq":"classification_report trong sklearn dùng để làm gì?","vo":["Trực quan hóa dữ liệu","Tóm tắt hiệu năng của mô hình","Tiền xử lý dữ liệu","Huấn luyện mô hình"]},{"on":2,"q":"In the script example-spark-submit.sh, what does the #!/bin/bash line indicate?","o":[["A","It specifies the script's name"],["B","It indicates the script is written in Python"],["C","It tells the system to use the Bash shell to execute the script"],["D","It is a comment and has no effect"]],"a":"C","t":"sp","n":2,"vq":"Trong script example-spark-submit.sh, dòng #!/bin/bash cho biết điều gì?","vo":["Nó chỉ định tên của script","Nó cho biết script được viết bằng Python","Nó báo hệ thống dùng shell Bash để chạy script","Nó là chú thích và không có tác dụng"]},{"on":3,"q":"In the context of NLP, what does sentiment analysis refer to?","o":[["A","Analyzing the structure of sentences"],["B","Determining the emotional tone behind a series of words"],["C","Translating text from one language to another"],["D","Summarizing large documents"]],"a":"B","t":"sp","n":3,"vq":"Trong NLP, sentiment analysis (phân tích cảm xúc) là gì?","vo":["Phân tích cấu trúc câu","Xác định sắc thái cảm xúc đằng sau một chuỗi từ","Dịch văn bản từ ngôn ngữ này sang ngôn ngữ khác","Tóm tắt các văn bản dài"]},{"on":4,"q":"Thinking with the lens of the scientific process, what would your next steps be if you wanted to decide where to open the next store for your sled business? (chọn 3 đáp án)","o":[["A","Start pulling sales and other data to create a business viability assessment for Vermont"],["B","Gather more data and repeat the snowfall experiment"],["C","Gather different data say snowfall by county and repeat the experiment"],["D","Start a business viability assessment for all three states"]],"a":"ACD","t":"sp","n":4,"vq":"Nhìn theo lăng kính của quy trình khoa học, bước tiếp theo của bạn là gì nếu muốn quyết định nơi mở cửa hàng tiếp theo cho doanh nghiệp bán xe trượt tuyết? (chọn 3 đáp án)","vo":["Bắt đầu lấy dữ liệu doanh số và dữ liệu khác để đánh giá tính khả thi kinh doanh ở Vermont","Thu thập thêm dữ liệu và lặp lại thí nghiệm về lượng tuyết rơi","Thu thập dữ liệu khác, ví dụ lượng tuyết theo hạt (county), rồi lặp lại thí nghiệm","Bắt đầu đánh giá tính khả thi kinh doanh cho cả ba bang"]},{"on":5,"q":"Processing the corpus with the provided lemmatize_document reduces the total number of tokens to what percentage of the original?","o":[["A","10-15%"],["B","20-35%"],["C","45-50%"],["D","70-75%"],["E","85-95%"]],"a":"D","t":"sp","n":5,"vq":"Xử lý tập văn bản bằng hàm lemmatize_document được cung cấp làm tổng số token giảm còn khoảng bao nhiêu phần trăm so với ban đầu?","vo":["10-15%","20-35%","45-50%","70-75%","85-95%"]},{"on":6,"q":"What is the first step in setting up the Watson Developer Cloud Python SDK?","o":[["A","Install the SDK"],["B","Create an IBM Cloud account"],["C","Create a resource for Natural Language Understanding"],["D","Download the tutorial files"]],"a":"B","t":"sp","n":6,"vq":"Bước đầu tiên khi thiết lập Watson Developer Cloud Python SDK là gì?","vo":["Cài SDK","Tạo tài khoản IBM Cloud","Tạo resource cho Natural Language Understanding","Tải các file hướng dẫn"]},{"on":7,"q":"When you worked on model deployment case study, which modification to the ALS algorithm had the largest effect on model performance?","o":[["A","The explicit training vs implicit training comparison"],["B","The lambda or regularization parameter"],["C","The epsilon or scale parameter"],["D","The l1 vs l2 comparison"]],"a":"B","t":"sp","n":7,"vq":"Trong case study triển khai mô hình, thay đổi nào của thuật toán ALS ảnh hưởng lớn nhất đến hiệu năng mô hình?","vo":["So sánh huấn luyện explicit với implicit","Tham số lambda (regularization)","Tham số epsilon (scale)","So sánh l1 với l2"]},{"on":8,"q":"When you compiled the JSON files into a single DataFrame or NumPy array, about how many days did the entire range of dates span?","o":[["A","400"],["B","450"],["C","500"],["D","600"],["E","650"]],"a":"D","t":"sp","n":8,"vq":"Khi gộp các file JSON thành một DataFrame hoặc mảng NumPy, toàn bộ khoảng ngày kéo dài khoảng bao nhiêu ngày?","vo":["400","450","500","600","650"]},{"on":9,"q":"Which library in Python is commonly used for reading and writing CSV files?","o":[["A","NumPy"],["B","Matplotlib"],["C","Pandas"],["D","SciPy"]],"a":"C","t":"sp","n":9,"vq":"Thư viện Python nào thường dùng để đọc và ghi file CSV?","vo":["NumPy","Matplotlib","Pandas","SciPy"]},{"on":10,"q":"What is a poisoning attack?","o":[["A","An attack that occurs during model deployment"],["B","An attack that injects malicious data into the training set"],["C","An attack that modifies the model's architecture"],["D","An attack that occurs only at test time"]],"a":"B","t":"sp","note":"khớp với Câu 46 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":10,"vq":"Tấn công đầu độc (poisoning attack) là gì?","vo":["Tấn công xảy ra khi triển khai mô hình","Tấn công chèn dữ liệu độc hại vào tập huấn luyện","Tấn công sửa đổi kiến trúc của mô hình","Tấn công chỉ xảy ra ở thời điểm kiểm thử"]},{"on":11,"q":"Which Python package can be used to estimate test coverage?","o":[["A","unittest"],["B","coverage"],["C","pytest"],["D","flask"]],"a":"B","t":"sp","n":11,"vq":"Gói Python nào dùng để ước lượng độ phủ kiểm thử (test coverage)?","vo":["unittest","coverage","pytest","flask"]},{"on":12,"q":"What is the primary purpose of documenting your data before starting a project?","o":[["A","To impress stakeholders"],["B","To streamline the modeling process and ensure data quality"],["C","To increase project costs"],["D","To avoid using Python"]],"a":"B","t":"sp","n":12,"vq":"Mục đích chính của việc lập tài liệu về dữ liệu trước khi bắt đầu dự án là gì?","vo":["Gây ấn tượng với các bên liên quan","Giúp quá trình mô hình hóa trơn tru và bảo đảm chất lượng dữ liệu","Tăng chi phí dự án","Tránh dùng Python"]},{"on":13,"q":"What is a common issue with using accuracy as a metric for imbalanced classes?","o":[["A","It is always accurate"],["B","It can be misleading"],["C","It is the only metric available."],["D","It does not consider false positives."]],"a":"B","t":"sp","n":13,"vq":"Vấn đề thường gặp khi dùng accuracy làm chỉ số cho dữ liệu mất cân bằng lớp là gì?","vo":["Nó luôn chính xác","Nó có thể gây hiểu lầm","Nó là chỉ số duy nhất có sẵn.","Nó không xét đến false positives."]},{"on":14,"q":"The decision tree base models in random forests individually have high bias and low variance.","o":[["A","True"],["B","False"]],"a":"B","t":"sp","n":14,"vq":"Các cây quyết định cơ sở trong random forest, xét riêng từng cây, có bias cao và variance thấp.","vo":["Đúng","Sai"]},{"on":15,"q":"Which country had the most total revenue when you summed across all purchases?","o":[["A","Singapore"],["B","United Kingdom"],["C","USA"],["D","EIRE"],["E","Germany"]],"a":"C","t":"sp","n":15,"vq":"Quốc gia nào có tổng doanh thu cao nhất khi cộng toàn bộ các giao dịch mua?","vo":["Singapore","United Kingdom","USA","EIRE","Germany"]},{"on":16,"q":"Which of the following is NOT a component of the confusion matrix?","o":[["A","True Negatives (TN)"],["B","False Positives (FP)"],["C","True Positives (TP)"],["D","Average Score (AS)"],["E","False Negatives (FN)"]],"a":"D","t":"sp","note":"khớp với Câu 5 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":16,"vq":"Đâu KHÔNG phải là thành phần của ma trận nhầm lẫn (confusion matrix)?","vo":["True Negatives (TN) – âm tính đúng","False Positives (FP) – dương tính giả","True Positives (TP) – dương tính đúng","Average Score (AS) – điểm trung bình","False Negatives (FN) – âm tính giả"]},{"on":17,"q":"Docker containers run a private file system that is isolated from the host and other containers. What is the suggested way to access notebooks and scripts from within the container?","o":[["A","tmpfs mount"],["B","use a named pipe"],["C","bind mounts"],["D","GitHub"],["E","volumes"]],"a":"C","t":"sp","n":17,"vq":"Docker container chạy một hệ thống file riêng, tách biệt khỏi máy chủ và các container khác. Cách được khuyên dùng để truy cập notebook và script từ bên trong container là gì?","vo":["tmpfs mount","Dùng named pipe","bind mounts","GitHub","volumes"]},{"on":18,"q":"When you use Watson Services like Watson Natural Language Understanding via the Python SDK, what are the three items that need to be saved? These items are generally saved on a local machine and included in scripts and notebooks as imported variables.","o":[["A","service version, service API key, service JSON map"],["B","service URL, service JSON map, service API key"],["C","service API key, service version, service URL"],["D","service version, service IAMAuthenticator, service URL"],["E","service API key, service URL, service IAMAuthenticator"]],"a":"C","t":"sp","n":18,"vq":"Khi dùng các dịch vụ Watson như Natural Language Understanding qua Python SDK, ba thông tin nào cần được lưu lại? Chúng thường được lưu trên máy cục bộ và đưa vào script, notebook dưới dạng biến import.","vo":["service version, service API key, service JSON map","service URL, service JSON map, service API key","service API key, service version, service URL","service version, service IAMAuthenticator, service URL","service API key, service URL, service IAMAuthenticator"]},{"on":19,"q":"For given input lists: a,b,c and 1,2,3. Create a dictionary from two input lists","o":[["A","def make_dict(lst1, lst2): res = {} / for key, value in zip(lst1, lst2): res[key] = value / return res"],["B","def make_dict(lst1, lst2): res = {} / res[lst1] = lst2 / return res"],["C","def make_dict(lst1, lst2): res = {} / for key, value in (lst1, lst2): res[key] = value / return res"],["D","def make_dict(lst1, lst2): res = [] / for key, value in zip(lst1, lst2): res[key] = value / return res"]],"a":"A","t":"sp","note":"Ảnh gốc chụp đoạn code rất nhỏ; ký hiệu {} và [] được đọc theo khả năng tốt nhất.","n":19,"vq":"Cho hai danh sách đầu vào: a,b,c và 1,2,3. Hãy tạo một dictionary từ hai danh sách này.","vo":["def make_dict(lst1, lst2): res = {} / for key, value in zip(lst1, lst2): res[key] = value / return res","def make_dict(lst1, lst2): res = {} / res[lst1] = lst2 / return res","def make_dict(lst1, lst2): res = {} / for key, value in (lst1, lst2): res[key] = value / return res","def make_dict(lst1, lst2): res = [] / for key, value in zip(lst1, lst2): res[key] = value / return res"]},{"on":20,"q":"What is the purpose of kubectl in kubernetes?","o":[["A","Automatic logging of requests and responses"],["B","A tool that makes it easy to run a single-node cluster locally"],["C","The primary node agent on each node, responsible for the processes running on that machine"],["D","The CLI for communicating with the kubernetes cluster"]],"a":"D","t":"sp","note":"khớp với Câu 11 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":20,"vq":"kubectl trong Kubernetes dùng để làm gì?","vo":["Tự động ghi log các request và response","Công cụ giúp chạy dễ dàng một cluster một node trên máy cục bộ","Agent chính trên mỗi node, chịu trách nhiệm các tiến trình chạy trên máy đó","Giao diện dòng lệnh (CLI) để giao tiếp với cluster Kubernetes"]},{"on":21,"q":"Which of the following is the least valid statement when it comes to dashboards?","o":[["A","Dashboards are an easy way to share summaries and findings"],["B","Dashboards have interactive functionality that helps create a rich experience for the user"],["C","Dashboards are generally used after serveral iterations of the AI workflow"],["D","Dashboards are quick way to create portable simple plots"],["E","Dashboards can be used to tell the story of investigative visualizations"]],"a":"D","t":"sp","n":21,"vq":"Phát biểu nào kém hợp lý nhất khi nói về dashboard?","vo":["Dashboard là cách dễ dàng để chia sẻ tóm tắt và phát hiện","Dashboard có tính năng tương tác giúp người dùng có trải nghiệm phong phú","Dashboard thường được dùng sau vài vòng lặp của AI workflow","Dashboard là cách nhanh để tạo biểu đồ đơn giản, dễ mang đi","Dashboard có thể dùng để kể câu chuyện từ các hình ảnh khám phá"]},{"on":22,"q":"What is the first stage of the design thinking process?","o":[["A","Ideate"],["B","Empathize"],["C","Prototype"],["D","Test"]],"a":"B","t":"sp","n":22,"vq":"Giai đoạn đầu tiên của quy trình design thinking là gì?","vo":["Ideate","Empathize","Prototype","Test"]},{"on":23,"q":"Which of the following is NOT a factor that affects the time spent on data cleaning?","o":[["A","Team experience"],["B","Data quality"],["C","Project requirements"],["D","Company size"]],"a":"D","t":"sp","n":23,"vq":"Yếu tố nào KHÔNG ảnh hưởng đến thời gian làm sạch dữ liệu?","vo":["Kinh nghiệm của nhóm","Chất lượng dữ liệu","Yêu cầu của dự án","Quy mô công ty"]},{"on":24,"q":"What is the community package of the Docker Engine called?","o":[["A","docker-io"],["B","docker-ce"],["C","docker-compose"],["D","docker-toolbox"]],"a":"B","t":"sp","note":"khớp với Câu 39 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":24,"vq":"Gói cộng đồng (community package) của Docker Engine tên là gì?","vo":["docker-io","docker-ce","docker-compose","docker-toolbox"]},{"on":25,"q":"Sparse matrices can be useful as a target destination for ETL, but what are the main caveats (choose one or more)? (chọn 2 đáp án)","o":[["A","You cannot convert directly from a numpy array to any of the scipy sparse matrices"],["B","NumPy linear algebra functions generally cannot be called directly"],["C","Saving to disk is not possible directly from a scipy sparse format"],["D","The train test splits need to be performed by hand with scipy sparse matrices"],["E","It is difficult to print to screen scipy sparse matrices directly"]],"a":"BE","t":"sp","n":25,"vq":"Ma trận thưa (sparse matrix) có thể là đích hữu ích cho ETL, nhưng các lưu ý chính là gì? (chọn 2 đáp án)","vo":["Không thể chuyển trực tiếp từ mảng numpy sang bất kỳ ma trận thưa nào của scipy","Các hàm đại số tuyến tính của NumPy thường không gọi trực tiếp được","Không thể lưu trực tiếp xuống đĩa từ định dạng thưa của scipy","Phải tự chia train-test bằng tay với ma trận thưa của scipy","Khó in trực tiếp ma trận thưa của scipy ra màn hình"]},{"on":26,"q":"There are many ways to carry out statistical inference. Which one method of the following is NOT used to compute estimates in the context of statistical inference.","o":[["A","Null Hypothesis Significance Testing (NHST)"],["B","Maximum Likelihood Estimation (MLE)"],["C","Markov Chain Monte Carlo (MCMC)"],["D","Expectation Maximization (EM)"],["E","Simulation via Permutations"]],"a":"B","t":"sp","note":"bình luận của người đăng ghi B, nhưng câu tương tự (Câu 48, Phần 2 trong file đã có) ghi A (NHST). NHST dùng để kiểm định chứ không để tính ước lượng, nên A hợp lý hơn; hãy đối chiếu lại tài liệu.","low":1,"n":26,"vq":"Có nhiều cách để suy luận thống kê. Phương pháp nào sau đây KHÔNG dùng để tính các ước lượng trong suy luận thống kê?","vo":["Kiểm định giả thuyết không (NHST)","Ước lượng hợp lý cực đại (MLE)","Markov Chain Monte Carlo (MCMC)","Expectation Maximization (EM)","Mô phỏng bằng hoán vị (permutation)"]},{"on":27,"q":"What does the term \"trunk\" refer to in the context of Continuous Integration?","o":[["A","A type of software bug"],["B","The main branch of code where all changes are merged"],["C","A deployment strategy"],["D","A testing framework"]],"a":"B","t":"sp","n":27,"vq":"Trong Continuous Integration, thuật ngữ \"trunk\" chỉ điều gì?","vo":["Một loại lỗi phần mềm","Nhánh code chính nơi mọi thay đổi được gộp vào","Một chiến lược triển khai","Một framework kiểm thử"]},{"on":28,"q":"Why is granular data preferred over summary level data?","o":[["A","It is easier to collect"],["B","It allows for more detailed analysis"],["C","It takes less time to process"],["D","It is more visually appealing"]],"a":"B","t":"sp","n":28,"vq":"Vì sao dữ liệu chi tiết (granular) được ưu tiên hơn dữ liệu tổng hợp?","vo":["Dễ thu thập hơn","Cho phép phân tích chi tiết hơn","Xử lý nhanh hơn","Trông đẹp hơn"]},{"on":29,"q":"When embarking on a data science project, why do you ultimately want to format your data so that it can be housed in something like a Pandas DataFrame or NumPy Array?","o":[["A","DataFrames/Arrays most closely resemble tables in relational databases"],["B","DataFrames/Arrays are the only structures in Python capable of holding significant amounts of data"],["C","Nearly all modeling algorithms take input data in a tabular format analogous to format of DataFrames/Arrays"],["D","All of the answers"]],"a":"C","t":"sp","n":29,"vq":"Khi bắt đầu một dự án khoa học dữ liệu, vì sao rốt cuộc bạn muốn định dạng dữ liệu để đưa vào Pandas DataFrame hoặc mảng NumPy?","vo":["DataFrame/mảng giống bảng trong cơ sở dữ liệu quan hệ nhất","DataFrame/mảng là cấu trúc duy nhất trong Python chứa được lượng dữ liệu lớn","Hầu hết thuật toán mô hình nhận dữ liệu đầu vào dạng bảng tương tự DataFrame/mảng","Tất cả các đáp án"]},{"on":30,"q":"Which process model is known for its open standard and has been around since 1996?","o":[["A","OSEMN"],["B","CRISP-DM"],["C","Design Thinking"],["D","Agile"]],"a":"B","t":"sp","n":30,"vq":"Mô hình quy trình nào nổi tiếng là chuẩn mở và có từ năm 1996?","vo":["OSEMN","CRISP-DM","Design Thinking","Agile"]},{"on":31,"q":"What is a key principle of design thinking mentioned in the course?","o":[["A","Data collection"],["B","Observation and Reflection"],["C","Rapid prototyping"],["D","User testing"]],"a":"B","t":"sp","n":31,"vq":"Nguyên tắc then chốt của design thinking được nhắc đến trong khóa học là gì?","vo":["Thu thập dữ liệu","Quan sát và suy ngẫm (Observation and Reflection)","Làm mẫu thử nhanh","Kiểm thử với người dùng"]},{"on":32,"q":"Which method is recommended for handling missing values in numerical data?","o":[["A","Convert missing values to a flag"],["B","Use imputation techniques"],["C","Delete the entire dataset"],["D","Replace with a random value"]],"a":"B","t":"sp","n":32,"vq":"Phương pháp nào được khuyên dùng để xử lý giá trị thiếu trong dữ liệu số?","vo":["Chuyển giá trị thiếu thành một cờ (flag)","Dùng kỹ thuật điền khuyết (imputation)","Xóa toàn bộ tập dữ liệu","Thay bằng một giá trị ngẫu nhiên"]},{"on":33,"q":"Which of the following is a key aspect of applying data transformations?","o":[["A","Data collection"],["B","Iteration"],["C","Data visualization"],["D","Data storage"]],"a":"B","t":"sp","note":"khớp với Câu 15 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":33,"vq":"Đâu là khía cạnh then chốt khi áp dụng các phép biến đổi dữ liệu (data transformations)?","vo":["Thu thập dữ liệu","Lặp lại nhiều vòng (iteration)","Trực quan hóa dữ liệu","Lưu trữ dữ liệu"]},{"on":34,"q":"What will the management team want to know after the sales data is released?","o":[["A","The number of products sold"],["B","If the teams are well-optimized based on historical sales data"],["C","The marketing budget for each team"],["D","The demographics of the customers"]],"a":"B","t":"sp","note":"khớp với Câu 13 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":34,"vq":"Ban quản lý sẽ muốn biết điều gì sau khi dữ liệu doanh số được công bố?","vo":["Số lượng sản phẩm đã bán","Các nhóm có được tối ưu tốt dựa trên dữ liệu doanh số lịch sử hay không","Ngân sách marketing của từng nhóm","Đặc điểm nhân khẩu học của khách hàng"]},{"on":35,"q":"What is the primary purpose of dimensionality reduction in data science?","o":[["A","To increase the number of features"],["B","To simplify models and reduce computation time"],["C","To eliminate all data points"],["D","To create more complex models"]],"a":"B","t":"sp","n":35,"vq":"Mục đích chính của giảm số chiều trong khoa học dữ liệu là gì?","vo":["Tăng số lượng feature","Đơn giản hóa mô hình và giảm thời gian tính toán","Loại bỏ mọi điểm dữ liệu","Tạo mô hình phức tạp hơn"]},{"on":36,"q":"In the context of the AI workflow presented in these materials which of the following is not an example of a valid feedback loop?","o":[["A","Trying different data transformations on a given model"],["B","Returning to the data collection stage from transformations to reduce the number of transforms"],["C","Performing EDA on the data after a model has been deployed and data have been logged"],["D","Moving from the business opportunity and data collection to model iteration"],["E","Returning to discuss the business opportunity after a model has been deployed"]],"a":"B","t":"sp","n":36,"vq":"Trong AI workflow của tài liệu này, đâu KHÔNG phải là ví dụ của một vòng phản hồi (feedback loop) hợp lệ?","vo":["Thử các phép biến đổi dữ liệu khác nhau trên một mô hình","Quay lại giai đoạn thu thập dữ liệu từ bước biến đổi để giảm số phép biến đổi","Làm EDA trên dữ liệu sau khi mô hình đã triển khai và dữ liệu đã được ghi log","Đi từ cơ hội kinh doanh và thu thập dữ liệu sang lặp mô hình","Quay lại bàn về cơ hội kinh doanh sau khi mô hình đã triển khai"]},{"on":37,"q":"What is a key reason for using existing NLP APIs instead of building models from scratch?","o":[["A","They are always more accurate"],["B","They require less time and resources"],["C","They are easier to understand"],["D","They eliminate the need for data"]],"a":"B","t":"sp","n":37,"vq":"Lý do chính để dùng API NLP có sẵn thay vì tự xây mô hình từ đầu là gì?","vo":["Chúng luôn chính xác hơn","Chúng tốn ít thời gian và tài nguyên hơn","Chúng dễ hiểu hơn","Chúng loại bỏ nhu cầu về dữ liệu"]},{"on":38,"q":"Which of the following is a common challenge when optimizing code for machine learning models?","o":[["A","Lack of available data"],["B","Difficulty in improving training time for large models"],["C","Inability to use multiple GPUs"],["D","Limited programming languages available"]],"a":"B","t":"sp","note":"khớp với Câu 40 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":38,"vq":"Đâu là khó khăn thường gặp khi tối ưu code cho mô hình machine learning?","vo":["Thiếu dữ liệu","Khó cải thiện thời gian huấn luyện cho mô hình lớn","Không dùng được nhiều GPU","Ít ngôn ngữ lập trình để chọn"]},{"on":39,"q":"If you have data with a large number of features and you are sure that it will take some time to train and tune the model, which approach is LEAST likely to result in a speed improvement during grid-searching?","o":[["A","In your pipeline use variance thresholding to limit the number of features"],["B","Use the Shuffle and split form of cross-validation"],["C","Use a randomized grid search form of cross validation"],["D","Randomly subset the data"],["E","Use PCA to reduce the dimensionality of the data before training"]],"a":"B","t":"sp","note":"khớp với Câu 19 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":39,"vq":"Nếu dữ liệu có rất nhiều feature và bạn chắc rằng việc huấn luyện, tinh chỉnh sẽ tốn thời gian, cách nào ÍT có khả năng tăng tốc nhất khi grid-search?","vo":["Trong pipeline, dùng variance thresholding để giới hạn số feature","Dùng dạng cross-validation Shuffle and split","Dùng randomized grid search (tìm kiếm ngẫu nhiên) cho cross validation","Lấy ngẫu nhiên một tập con của dữ liệu","Dùng PCA để giảm số chiều dữ liệu trước khi huấn luyện"]},{"on":40,"q":"Which Python package supports spawning processes for code optimization?","o":[["A","threading"],["B","subprocess"],["C","multiprocessing"],["D","numpy"]],"a":"C","t":"sp","n":40,"vq":"Gói Python nào hỗ trợ tạo tiến trình (process) để tối ưu code?","vo":["threading","subprocess","multiprocessing","numpy"]},{"on":41,"q":"Which of the following neural network architectures are most-commonly used for time-series analysis?","o":[["A","Multi-layer perceptron"],["B","Recurrent neural networks"],["C","Transfer learning"],["D","Convolutional neural network"],["E","Autoencoders"]],"a":"B","t":"sp","n":41,"vq":"Kiến trúc mạng nơ-ron nào được dùng phổ biến nhất cho phân tích chuỗi thời gian?","vo":["Multi-layer perceptron","Mạng nơ-ron hồi quy (RNN)","Transfer learning","Mạng nơ-ron tích chập (CNN)","Autoencoder"]},{"on":42,"q":"A decision tree classifier is useful as a model for the AAVAIL subscriber churn data.","o":[["A","True"],["B","False"]],"a":"A","t":"sp","n":42,"vq":"Bộ phân loại cây quyết định là mô hình hữu ích cho dữ liệu khách hàng rời bỏ (churn) của AAVAIL.","vo":["Đúng","Sai"]},{"on":43,"q":"What is the purpose of profiling in code optimization?","o":[["A","To write new algorithms from scratch"],["B","To identify which parts of the code are bottlenecks"],["C","To increase the number of processor cores"],["D","To reduce the amount of data used"]],"a":"B","t":"sp","n":43,"vq":"Mục đích của profiling khi tối ưu code là gì?","vo":["Viết thuật toán mới từ đầu","Tìm ra phần code nào là nút thắt cổ chai","Tăng số lõi xử lý","Giảm lượng dữ liệu sử dụng"]},{"on":44,"q":"What type of data structures are used as standardized input to the interfaces in scikit-learn?","o":[["A","Lists and dictionaries"],["B","DataFrames and Series"],["C","NumPy arrays and SciPy sparse matrices"],["D","Strings and tuples"]],"a":"C","t":"sp","n":44,"vq":"Cấu trúc dữ liệu nào được dùng làm đầu vào chuẩn cho các interface của scikit-learn?","vo":["List và dictionary","DataFrame và Series","Mảng NumPy và ma trận thưa SciPy","String và tuple"]},{"on":45,"q":"Which command-line tool is used to interact with the Kubernetes API?","o":[["A","Kubelet"],["B","Kube CTL"],["C","Docker"],["D","Helm"]],"a":"B","t":"sp","n":45,"vq":"Công cụ dòng lệnh nào dùng để tương tác với Kubernetes API?","vo":["Kubelet","Kube CTL","Docker","Helm"]},{"on":46,"q":"A Kubernetes pod can contain multiple kubernetes deployments","o":[["A","True"],["B","False"]],"a":"B","t":"sp","n":46,"vq":"Một pod Kubernetes có thể chứa nhiều Kubernetes deployment.","vo":["Đúng","Sai"]},{"on":47,"q":"Docker images are the basis of containers. It is possible to pull an image from the registry and ask the Docker client to run a container based on that image. Some images are official while many others are user defined.","o":[["A","True"],["B","False"]],"a":"A","t":"sp","note":"khớp với Câu 27 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":47,"vq":"Docker image là nền tảng của container. Có thể kéo (pull) một image từ registry và yêu cầu Docker client chạy container dựa trên image đó. Một số image là chính thức, nhiều image khác do người dùng tự định nghĩa.","vo":["Đúng","Sai"]},{"on":48,"q":"Which of the following classifiers is inherently designed for multiclass classification?","o":[["A","Linear Regression"],["B","Naive Bayes"],["C","K-Means Clustering"],["D","Decision Trees (in binary mode)"]],"a":"B","t":"sp","note":"khớp với Câu 44 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":48,"vq":"Bộ phân loại nào vốn được thiết kế cho phân loại nhiều lớp (multiclass)?","vo":["Linear Regression","Naive Bayes","K-Means Clustering","Decision Trees (ở chế độ nhị phân)"]},{"on":49,"q":"The .fit_transform method corresponds to which scikit-learn interface(s)?","o":[["A","Transformer, Estimator, Predictor"],["B","Transformer, Estimator"],["C","Estimator, Predictor"],["D","Transformer"],["E","Transformer, Predictor"]],"a":"B","t":"sp","note":"khớp với Câu 26 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":49,"vq":"Phương thức .fit_transform tương ứng với interface nào của scikit-learn?","vo":["Transformer, Estimator, Predictor","Transformer, Estimator","Estimator, Predictor","Transformer","Transformer, Predictor"]},{"on":50,"q":"Which command is used to install the Watson Developer Cloud Python SDK?","o":[["A","pip install ibm-watson"],["B","pip install --upgrade ibm-watson"],["C","install ibm-watson"],["D","upgrade ibm-watson"]],"a":"B","t":"sp","note":"khớp với Câu 41 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":50,"vq":"Lệnh nào dùng để cài Watson Developer Cloud Python SDK?","vo":["pip install ibm-watson","pip install --upgrade ibm-watson","install ibm-watson","upgrade ibm-watson"]},{"on":1,"q":"What is the best practice for data collection in performance monitoring?","o":[["A","Collect data at a summary level"],["B","Collect data at the most granular level possible"],["C","Collect data only once a week"],["D","Collect data from social media"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy trung bình. Lý do: cùng ý câu 28 đề SP26: dữ liệu chi tiết (granular) được ưu tiên.","n":51,"vq":"Thực hành tốt nhất khi thu thập dữ liệu để giám sát hiệu năng là gì?","vo":["Thu thập ở mức tổng hợp","Thu thập ở mức chi tiết nhất có thể","Chỉ thu thập mỗi tuần một lần","Thu thập từ mạng xã hội"]},{"on":2,"q":"What is a key risk associated with the increased pace of change in CI/CD?","o":[["A","Increased collaboration among teams"],["B","Introduction of bugs"],["C","Faster deployment times"],["D","Improved testing processes"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":52,"vq":"Rủi ro chính khi tốc độ thay đổi trong CI/CD tăng lên là gì?","vo":["Các nhóm hợp tác nhiều hơn","Phát sinh lỗi (bug)","Triển khai nhanh hơn","Quy trình kiểm thử được cải thiện"]},{"on":3,"q":"What happens if a pod fails in a Kubernetes deployment?","o":[["A","The deployment is deleted"],["B","A new pod is created to replace it"],["C","The application stops running"],["D","The kubelet is notified"]],"a":"B","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 29 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":53,"vq":"Điều gì xảy ra nếu một pod bị lỗi trong một Kubernetes deployment?","vo":["Deployment bị xóa","Một pod mới được tạo ra để thay thế","Ứng dụng ngừng chạy","Kubelet được thông báo"]},{"on":4,"q":"What is the main function of the Kubernetes API server?","o":[["A","To manage worker nodes"],["B","To expose capabilities for defining workloads"],["C","To deploy applications"],["D","To monitor application health"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy trung bình.","n":54,"vq":"Chức năng chính của Kubernetes API server là gì?","vo":["Quản lý các worker node","Cung cấp các khả năng để định nghĩa workload","Triển khai ứng dụng","Giám sát tình trạng ứng dụng"]},{"on":5,"q":"To move through the AI enterprise workflow quickly, we used the concept of workflow templates. Which of the following aspects of the template contributes the least to the re-usability of these templates?","o":[["A","When they are used with a version control system"],["B","Ensuring that the model exists as a separate Python module to be called by Flask"],["C","Have an HTML endpoint for the Flask app to create dashboards"],["D","Use a template for a unit test suite"],["E","Ensure that data ingestion and data visualization code exists as a modules or scripts"]],"a":"C","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy trung bình. Lý do: endpoint HTML để làm dashboard không giúp tái sử dụng template.","n":55,"vq":"Để đi nhanh qua AI enterprise workflow, ta dùng khái niệm template cho workflow. Khía cạnh nào của template đóng góp ít nhất vào khả năng tái sử dụng?","vo":["Khi được dùng cùng hệ thống quản lý phiên bản","Bảo đảm mô hình nằm trong một module Python riêng để Flask gọi","Có một endpoint HTML cho ứng dụng Flask để tạo dashboard","Dùng template cho bộ unit test","Bảo đảm code nạp dữ liệu và trực quan hóa nằm trong các module hoặc script"]},{"on":6,"q":"What is the primary format used for collecting data in performance monitoring?","o":[["A","Spreadsheets"],["B","Log files"],["C","Text documents"],["D","Presentations"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":56,"vq":"Định dạng chính để thu thập dữ liệu khi giám sát hiệu năng là gì?","vo":["Bảng tính","File log","Tài liệu văn bản","Bài trình chiếu"]},{"on":7,"q":"Why is it important to ensure that minimally required data is available?","o":[["A","To reduce the size of the data set"],["B","To monitor model performance and debug issues"],["C","To make data collection easier"],["D","To avoid using log files"]],"a":"B","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 7 (Phần 2: AID301c_SU26_FE retake) trong file đã có.","n":57,"vq":"Vì sao cần bảo đảm có đủ dữ liệu tối thiểu cần thiết?","vo":["Để giảm kích thước tập dữ liệu","Để giám sát hiệu năng mô hình và gỡ lỗi","Để việc thu thập dữ liệu dễ hơn","Để không phải dùng file log"]},{"on":8,"q":"What is the role of Kube DNS in Kubernetes?","o":[["A","To manage the API server"],["B","To provide service discovery for pods"],["C","To monitor application health"],["D","To create YAML manifests"]],"a":"B","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 32 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":58,"vq":"Vai trò của Kube DNS trong Kubernetes là gì?","vo":["Quản lý API server","Cung cấp service discovery (tìm dịch vụ) cho các pod","Giám sát tình trạng ứng dụng","Tạo các file YAML manifest"]},{"on":9,"q":"IBM Watson OpenScale only works with models that have been built on, and deployed by, IBM Watson Studio.","o":[["A","True"],["B","False"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao. Lý do: OpenScale theo dõi được cả mô hình triển khai ngoài Watson Studio.","n":59,"vq":"IBM Watson OpenScale chỉ hoạt động với mô hình được xây và triển khai bằng IBM Watson Studio.","vo":["Đúng","Sai"]},{"on":10,"q":"AAVAIL Management has described their needs to you in the language of business. How would you describe this project in the language of Data Science?","o":[["A","Recommender system"],["B","A/B Testing"],["C","Dimensionality Reduction"],["D","Regression Analysis"],["E","Unsupervised Learning"],["F","Classification Analysis"]],"a":"F","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 47 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":60,"vq":"Ban quản lý AAVAIL đã mô tả nhu cầu bằng ngôn ngữ kinh doanh. Bạn sẽ mô tả dự án này bằng ngôn ngữ Data Science như thế nào?","vo":["Hệ gợi ý (recommender system)","A/B Testing","Giảm số chiều (dimensionality reduction)","Phân tích hồi quy","Học không giám sát","Phân tích phân loại (classification)"]},{"on":11,"q":"What is an important tool for comparing variants of the workflow in software engineering?","o":[["A","Data pipelines"],["B","Data lakes"],["C","Data warehouses"],["D","Data dashboards"]],"a":"D","t":"fa","inf":1,"low":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy thấp.","n":61,"vq":"Công cụ quan trọng để so sánh các biến thể của workflow trong kỹ thuật phần mềm là gì?","vo":["Data pipeline","Data lake","Data warehouse","Data dashboard"]},{"on":12,"q":"Which of the following statements describes the best strategy to address class imbalance?","o":[["A","If there is a lot of data just use under-sampling otherwise use outlier detection algorithms."],["B","Determine the best variant of SMOTE by comparisons and use it."],["C","Continue to collect data until you have balanced classes."],["D","Use an outlier detection algorithm or SVM instead of a re-sampling technique."],["E","Compare re-sampling approaches to a baseline and to detection algorithms."]],"a":"E","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy trung bình.","n":62,"vq":"Phát biểu nào mô tả chiến lược tốt nhất để xử lý mất cân bằng lớp?","vo":["Nếu có nhiều dữ liệu thì chỉ cần under-sampling, ngược lại dùng thuật toán phát hiện ngoại lai.","So sánh để chọn biến thể SMOTE tốt nhất rồi dùng nó.","Tiếp tục thu thập dữ liệu đến khi các lớp cân bằng.","Dùng thuật toán phát hiện ngoại lai hoặc SVM thay cho kỹ thuật lấy mẫu lại.","So sánh các cách lấy mẫu lại với một mô hình cơ sở (baseline) và với các thuật toán phát hiện."]},{"on":13,"q":"When printing the most representative words from each topic what best describes the insight we gain?","o":[["A","The top words in each topic correspond to the most frequently used words in the corpus"],["B","The topics are defined by their representative words and the document is a mixture of these topics"],["C","Documents have topics and the words describe the corpus"],["D","The words make up the document and the topics describe the words"],["E","Topics are latent features and the top words describe the average document"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":63,"vq":"Khi in ra các từ tiêu biểu nhất của mỗi topic, ta rút ra được hiểu biết nào?","vo":["Các từ hàng đầu của mỗi topic là các từ dùng nhiều nhất trong toàn bộ tập văn bản","Topic được định nghĩa bởi các từ tiêu biểu, và mỗi văn bản là hỗn hợp của các topic này","Văn bản có topic và các từ mô tả toàn bộ tập văn bản","Các từ tạo nên văn bản và topic mô tả các từ","Topic là feature ẩn và các từ hàng đầu mô tả văn bản trung bình"]},{"on":14,"q":"Which of the following best describes feature engineering?","o":[["A","The process of gathering data"],["B","The selection and creation of data features to improve model performance"],["C","The visualization of data"],["D","The storage of data"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":64,"vq":"Mô tả nào đúng nhất về feature engineering?","vo":["Quá trình thu thập dữ liệu","Chọn lọc và tạo ra các feature để cải thiện hiệu năng mô hình","Trực quan hóa dữ liệu","Lưu trữ dữ liệu"]},{"on":15,"q":"Which of the following statements is not a feature of the package imbalanced-learn imbalance?","o":[["A","Has a suite of over and under-sampling methods implemented"],["B","Works with TensorFlow"],["C","Has a number of tutorials to work from"],["D","Has outlier detection algorithm packaged as part of library"],["E","Works with scikit-learn pipelines"]],"a":"D","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy trung bình. Lý do: imbalanced-learn không đóng gói thuật toán phát hiện ngoại lai.","n":65,"vq":"Phát biểu nào KHÔNG phải là tính năng của gói imbalanced-learn?","vo":["Có sẵn bộ phương pháp over-sampling và under-sampling","Hoạt động với TensorFlow","Có nhiều hướng dẫn để làm theo","Đóng gói sẵn thuật toán phát hiện ngoại lai trong thư viện","Hoạt động với pipeline của scikit-learn"]},{"on":16,"q":"Which types of data generally work well with sparse matrices?","o":[["A","word counts, time-series data"],["B","audio files, images"],["C","word counts, user-item matrix for recommendations"],["D","text data, audio files"]],"a":"C","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":66,"vq":"Loại dữ liệu nào thường phù hợp với ma trận thưa?","vo":["Số đếm từ, dữ liệu chuỗi thời gian","File âm thanh, hình ảnh","Số đếm từ, ma trận user-item cho hệ gợi ý","Dữ liệu văn bản, file âm thanh"]},{"on":17,"q":"Mutable data types/collections in Python can be changed in place. Immutable ones can not change in place. Which of the following are mutable? (chọn 2 đáp án)","o":[["A","bool"],["B","int"],["C","float"],["D","set"],["E","list"],["F","string"]],"a":"DE","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao. Lý do: set và list là kiểu khả biến.","n":67,"vq":"Kiểu dữ liệu/collection khả biến (mutable) trong Python có thể thay đổi tại chỗ, kiểu bất biến thì không. Kiểu nào sau đây là khả biến? (chọn 2 đáp án)","vo":["bool","int","float","set","list","string"]},{"on":18,"q":"What does the 'average' parameter in the F1 score calculation affect?","o":[["A","The number of classes considered"],["B","The weighting of precision and recall"],["C","The overall accuracy of the model"],["D","The size of the dataset"]],"a":"A","t":"fa","inf":1,"low":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy thấp. Lý do: tham số average quyết định cách gộp điểm F1 giữa các lớp; không phương án nào khớp hoàn toàn.","n":68,"vq":"Tham số 'average' khi tính F1 score ảnh hưởng đến điều gì?","vo":["Số lớp được xét","Trọng số giữa precision và recall","Độ chính xác tổng thể của mô hình","Kích thước tập dữ liệu"]},{"on":19,"q":"Who are \"Sponsor Users\" in the design thinking framework?","o":[["A","Project managers overseeing the design process"],["B","Real-world users who provide domain expertise"],["C","Data scientists working on the project"],["D","Stakeholders funding the project"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":69,"vq":"\"Sponsor Users\" trong framework design thinking là ai?","vo":["Quản lý dự án giám sát quá trình thiết kế","Người dùng thực tế cung cấp chuyên môn lĩnh vực","Data scientist làm việc trong dự án","Các bên tài trợ cho dự án"]},{"on":20,"q":"What is a key reason for maintaining data quality in enterprises?","o":[["A","To reduce the number of employees"],["B","To avoid project delays and budget shortfalls"],["C","To increase data storage capacity"],["D","To enhance social media presence"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":70,"vq":"Lý do chính để duy trì chất lượng dữ liệu trong doanh nghiệp là gì?","vo":["Giảm số nhân viên","Tránh trễ dự án và thiếu hụt ngân sách","Tăng dung lượng lưu trữ","Tăng sự hiện diện trên mạng xã hội"]},{"on":21,"q":"In the design thinking process, what do \"Playbacks\" refer to?","o":[["A","Presentations of data findings"],["B","Sessions where stakeholders share stories and feedback"],["C","Replaying recorded meetings"],["D","Reviewing past projects"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":71,"vq":"Trong quy trình design thinking, \"Playbacks\" là gì?","vo":["Trình bày các phát hiện từ dữ liệu","Các buổi mà bên liên quan chia sẻ câu chuyện và phản hồi","Xem lại các cuộc họp đã ghi hình","Xem lại các dự án cũ"]},{"on":22,"q":"For the vector v = [2.0, -3.5, 5.1]: Find the L1 norm of v. Return the result as a float. (import numpy as np; def calculate_l1_norm(v): #Code here?; return L1)","o":[["A","L1 = np.linalg.norm(v, ord=1)"],["B","L1 = np.linalg(ord=1,v)"],["C","L1 = np.norm(v, ord=1)"],["D","L1 = norm(v, ord=1)"]],"a":"A","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao. Lý do: np.linalg.norm(v, ord=1).","n":72,"vq":"Cho vector v = [2.0, -3.5, 5.1]: tìm chuẩn L1 của v và trả về dạng số thực (import numpy as np; def calculate_l1_norm(v): ...; return L1).","vo":["L1 = np.linalg.norm(v, ord=1)","L1 = np.linalg(ord=1,v)","L1 = np.norm(v, ord=1)","L1 = norm(v, ord=1)"]},{"on":23,"q":"Which metric is used to evaluate the balance between precision and recall?","o":[["A","Accuracy"],["B","F1 Score"],["C","Recall"],["D","Precision"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":73,"vq":"Chỉ số nào dùng để đánh giá sự cân bằng giữa precision và recall?","vo":["Accuracy","F1 Score","Recall","Precision"]},{"on":24,"q":"What is the primary focus of data ingestion pipelines?","o":[["A","Data visualization"],["B","Data storage"],["C","Data quality maintenance"],["D","Data collection and processing"]],"a":"D","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":74,"vq":"Trọng tâm chính của pipeline nạp dữ liệu (data ingestion) là gì?","vo":["Trực quan hóa dữ liệu","Lưu trữ dữ liệu","Duy trì chất lượng dữ liệu","Thu thập và xử lý dữ liệu"]},{"on":25,"q":"Which tasks should be included in a data ingestion pipeline? (Choose one or more) (chọn 3 đáp án)","o":[["A","Account for missing data, faulty data, repeated observations and other data integrity issues"],["B","Ensure that expected data is returned given a specific set of parameters"],["C","Ensure that an expected format is returned"],["D","Ensure that models produce expected results"]],"a":"ABC","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 27 (Phần 2: AID301c_SU26_FE retake) trong file đã có.","n":75,"vq":"Pipeline nạp dữ liệu (data ingestion) nên gồm những việc nào? (chọn 3 đáp án)","vo":["Xử lý dữ liệu thiếu, dữ liệu lỗi, quan sát lặp lại và các vấn đề toàn vẹn dữ liệu khác","Bảo đảm trả về đúng dữ liệu mong đợi với một bộ tham số cụ thể","Bảo đảm trả về đúng định dạng mong đợi","Bảo đảm mô hình cho ra kết quả như mong đợi"]},{"on":26,"q":"Transfer learning is a recent advancement to come out of the field of reinforcement learning.","o":[["A","True"],["B","False"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao. Lý do: transfer learning không xuất phát từ reinforcement learning.","n":76,"vq":"Transfer learning là một tiến bộ gần đây xuất phát từ lĩnh vực reinforcement learning.","vo":["Đúng","Sai"]},{"on":27,"q":"In which situation would you most strongly consider MAE over RMSE as a regression metric?","o":[["A","where we would like to interpret the error metric in terms of the original units"],["B","like predicting daily temperature where we expect a small range of values"],["C","like predicting time to failure for a machine where we expect a long tailed distribution of values"],["D","like predicting the category or topic associated with a document"],["E","where we would like to interpret the error metric as a squared version of the original units"]],"a":"C","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 20 (Phần 2: AID301c_SU26_FE retake) trong file đã có.","n":77,"vq":"Trong tình huống nào bạn nên cân nhắc mạnh việc dùng MAE thay vì RMSE làm chỉ số hồi quy?","vo":["Khi muốn diễn giải sai số theo đơn vị gốc","Như dự đoán nhiệt độ hằng ngày, khi giá trị nằm trong khoảng hẹp","Như dự đoán thời gian đến khi máy hỏng, khi giá trị có phân phối đuôi dài","Như dự đoán chủ đề của một văn bản","Khi muốn diễn giải sai số theo dạng bình phương của đơn vị gốc"]},{"on":28,"q":"Models in the generalized linear mixture model (GLMM) family like multilevel models are generally optimized using sophisticated techniques like MCMC sampling.","o":[["A","True"],["B","False"]],"a":"A","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy trung bình.","n":78,"vq":"Các mô hình thuộc họ GLMM (generalized linear mixture model), như mô hình đa mức, thường được tối ưu bằng kỹ thuật phức tạp như lấy mẫu MCMC.","vo":["Đúng","Sai"]},{"on":29,"q":"Which of the following use cases is the least appropriate use case for a convolutional neural network?","o":[["A","Image classification"],["B","Image retrieval"],["C","Image composition"],["D","Object detection"],["E","Image segmentation"]],"a":"C","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":79,"vq":"Trường hợp nào kém phù hợp nhất để dùng mạng nơ-ron tích chập (CNN)?","vo":["Phân loại ảnh","Truy xuất ảnh","Ghép/tổng hợp ảnh (image composition)","Phát hiện đối tượng","Phân đoạn ảnh"]},{"on":30,"q":"In multilabel classification, how are labels assigned to samples?","o":[["A","Labels are mutually exclusive."],["B","Each sample can have multiple labels assigned."],["C","Only one label can be assigned to each sample."],["D","It is the same as binary classification."]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":80,"vq":"Trong phân loại đa nhãn (multilabel), nhãn được gán cho mẫu thế nào?","vo":["Các nhãn loại trừ lẫn nhau.","Mỗi mẫu có thể được gán nhiều nhãn.","Mỗi mẫu chỉ được gán một nhãn.","Giống phân loại nhị phân."]},{"on":31,"q":"Which of the following is NOT a benefit of using NLP in enterprises?","o":[["A","Extracting insights from unstructured text data"],["B","Automating customer service responses"],["C","Creating complex hardware systems"],["D","Enhancing data-driven decision-making"]],"a":"C","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":81,"vq":"Đâu KHÔNG phải là lợi ích của việc dùng NLP trong doanh nghiệp?","vo":["Rút ra hiểu biết từ dữ liệu văn bản phi cấu trúc","Tự động hóa phản hồi chăm sóc khách hàng","Tạo ra hệ thống phần cứng phức tạp","Tăng cường ra quyết định dựa trên dữ liệu"]},{"on":32,"q":"Which of the following does not describe a feature of the Watson Natural Language Understanding service?","o":[["A","Perform document classification tasks using a custom model built from text"],["B","Identify high-level concepts that aren't necessarily directly referenced in the text"],["C","Find people, places, events, and other types of entities mentioned in your content"],["D","Recognize when two entities are related, and identify the type of relation"],["E","Analyze the sentiment toward specific target phrases and the sentiment of the document as a whole"]],"a":"A","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy trung bình.","n":82,"vq":"Đâu KHÔNG mô tả một tính năng của dịch vụ Watson Natural Language Understanding?","vo":["Phân loại văn bản bằng mô hình tùy chỉnh xây từ văn bản","Nhận diện các khái niệm cấp cao không nhất thiết được nhắc trực tiếp trong văn bản","Tìm người, địa điểm, sự kiện và các loại thực thể khác trong nội dung","Nhận biết khi hai thực thể có quan hệ và xác định loại quan hệ","Phân tích cảm xúc với các cụm từ mục tiêu và cảm xúc của cả văn bản"]},{"on":33,"q":"In a confusion matrix, what does True Positive (TP) represent?","o":[["A","Correctly predicted negative cases"],["B","Incorrectly predicted positive cases"],["C","Correctly predicted positive cases"],["D","Incorrectly predicted negative cases"]],"a":"C","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 39 (Phần 2: AID301c_SU26_FE retake) trong file đã có.","n":83,"vq":"Trong ma trận nhầm lẫn, True Positive (TP) biểu thị điều gì?","vo":["Các trường hợp âm được dự đoán đúng","Các trường hợp dương bị dự đoán sai","Các trường hợp dương được dự đoán đúng","Các trường hợp âm bị dự đoán sai"]},{"on":34,"q":"Which learning technique involves discovering appropriate actions through trial and error?","o":[["A","Supervised Learning"],["B","Unsupervised Learning"],["C","Reinforcement Learning"],["D","Semi-supervised Learning"]],"a":"C","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":84,"vq":"Kỹ thuật học nào tìm ra hành động phù hợp thông qua thử và sai?","vo":["Supervised Learning","Unsupervised Learning","Reinforcement Learning","Semi-supervised Learning"]},{"on":35,"q":"The Watson Visual Recognition service can only be accessed using an API key via Python or curl.","o":[["A","True"],["B","False"]],"a":"B","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 35 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":85,"vq":"Dịch vụ Watson Visual Recognition chỉ có thể truy cập bằng API key qua Python hoặc curl.","vo":["Đúng","Sai"]},{"on":36,"q":"Which statement is the least true about using Jupyter notebooks in the context of EDA","o":[["A","They naturally lend themselves to version control systems"],["B","They can be ported from one environment to another easily"],["C","They are helpful because a mixture of code and markdown enables storytelling"],["D","They are integrated with the plotting library matplotlib"],["E","They are integrated with the data manipulation library pandas"]],"a":"A","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao. Lý do: notebook khó quản lý bằng hệ thống version control.","n":86,"vq":"Phát biểu nào kém đúng nhất về việc dùng Jupyter notebook cho EDA?","vo":["Chúng tự nhiên phù hợp với hệ thống quản lý phiên bản","Chúng dễ chuyển từ môi trường này sang môi trường khác","Chúng hữu ích vì kết hợp code và markdown giúp kể chuyện","Chúng tích hợp với thư viện vẽ biểu đồ matplotlib","Chúng tích hợp với thư viện xử lý dữ liệu pandas"]},{"on":37,"q":"Which of the following is NOT an example of assumption that you work with when making probability statements about a sample of data?","o":[["A","That there is an underlying population that your sample comes from"],["B","That the population follows an assumed probability distribution"],["C","That the observations in your sample are independent and identically distributed"],["D","That random variables represent the possible values that the data can take"],["E","That the probability statement applies to one observation at a time in a data set"]],"a":"E","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 16 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":87,"vq":"Đâu KHÔNG phải là giả định bạn dùng khi đưa ra phát biểu xác suất về một mẫu dữ liệu?","vo":["Có một tổng thể (population) mà mẫu của bạn được lấy ra từ đó","Tổng thể tuân theo một phân phối xác suất được giả định","Các quan sát trong mẫu là độc lập và có cùng phân phối (i.i.d.)","Biến ngẫu nhiên biểu diễn các giá trị có thể có của dữ liệu","Phát biểu xác suất áp dụng cho từng quan sát một trong tập dữ liệu"]},{"on":38,"q":"Which of the following is NOT normally a part of the EDA process","o":[["A","Visual summaries of the data"],["B","Connecting the data to the business opportunity"],["C","Communication to stakeholders"],["D","Predictive linear or logistic regression"]],"a":"D","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 31 (Phần 2: AID301c_SU26_FE retake) trong file đã có.","n":88,"vq":"Đâu KHÔNG thường là một phần của quy trình EDA?","vo":["Tóm tắt dữ liệu bằng hình ảnh","Liên hệ dữ liệu với cơ hội kinh doanh","Trao đổi với các bên liên quan","Hồi quy tuyến tính hoặc logistic để dự đoán"]},{"on":39,"q":"What is the primary goal of the teams deployed by AAVAIL?","o":[["A","To increase product prices"],["B","To focus on product traction in new markets"],["C","To reduce the number of team members"],["D","To develop new marketing strategies"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy trung bình.","n":89,"vq":"Mục tiêu chính của các nhóm do AAVAIL triển khai là gì?","vo":["Tăng giá sản phẩm","Tập trung vào mức độ đón nhận sản phẩm ở thị trường mới","Giảm số thành viên nhóm","Xây dựng chiến lược marketing mới"]},{"on":40,"q":"What is one of the key aspects to consider when preparing for data analysis?","o":[["A","The color scheme of the dashboard"],["B","The features available for each individual from the teams"],["C","The number of team members"],["D","The location of the markets"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy trung bình.","n":90,"vq":"Một khía cạnh quan trọng cần xét khi chuẩn bị phân tích dữ liệu là gì?","vo":["Bảng màu của dashboard","Các feature có sẵn cho từng cá nhân từ các nhóm","Số thành viên nhóm","Vị trí các thị trường"]},{"on":41,"q":"You may only pass a pickle file to save your model in the your Watson Machine Learning library.","o":[["A","True"],["B","False"]],"a":"B","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 10 (Phần 2: AID301c_SU26_FE retake) trong file đã có.","n":91,"vq":"Bạn chỉ có thể truyền file pickle để lưu mô hình trong thư viện Watson Machine Learning.","vo":["Đúng","Sai"]},{"on":42,"q":"Spark MLlib has several estimators and transformers, but it lacks basic tooling for natural language processing (NLP) like the ability to make term frequency-inverse document frequency (TF-IDF) transformations.","o":[["A","True"],["B","False"]],"a":"B","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao. Lý do: Spark MLlib có sẵn HashingTF và IDF.","n":92,"vq":"Spark MLlib có nhiều estimator và transformer, nhưng thiếu công cụ NLP cơ bản như khả năng biến đổi TF-IDF.","vo":["Đúng","Sai"]},{"on":43,"q":"Which of the following is a key benefit of using Docker?","o":[["A","It requires more resources than virtual machines"],["B","It allows for easier deployment of applications"],["C","It is only suitable for small applications"],["D","It does not support multiple applications"]],"a":"B","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 12 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":93,"vq":"Đâu là lợi ích chính của việc dùng Docker?","vo":["Nó cần nhiều tài nguyên hơn máy ảo","Nó giúp triển khai ứng dụng dễ dàng hơn","Nó chỉ phù hợp với ứng dụng nhỏ","Nó không hỗ trợ nhiều ứng dụng"]},{"on":44,"q":"It is reasonable to think of the commands in a Dockerfile as a step-by-step recipe on how to build up a Docker image.","o":[["A","True"],["B","False"]],"a":"A","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao.","n":94,"vq":"Có thể xem các lệnh trong Dockerfile như một công thức từng bước để xây dựng Docker image.","vo":["Đúng","Sai"]},{"on":45,"q":"If we continue to add GPUs or other computational resources, the time it takes to train a model will always continue to decrease.","o":[["A","True"],["B","False"]],"a":"B","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 29 (Phần 2: AID301c_SU26_FE retake) trong file đã có.","n":95,"vq":"Nếu tiếp tục thêm GPU hoặc tài nguyên tính toán khác, thời gian huấn luyện mô hình sẽ luôn tiếp tục giảm.","vo":["Đúng","Sai"]},{"on":46,"q":"Which of the following is NOT a manager for a Spark cluster?","o":[["A","Apache Mesos"],["B","Hadoop YARN"],["C","Docker"],["D","Spark on Kubernetes"]],"a":"C","t":"fa","inf":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy cao. Lý do: khớp ý câu 36 Phần 2 file đã có: Spark cluster không quản lý bằng Docker.","n":96,"vq":"Đâu KHÔNG phải là trình quản lý (manager) cho Spark cluster?","vo":["Apache Mesos","Hadoop YARN","Docker","Spark on Kubernetes"]},{"on":47,"q":"What are the two steps that must be carried out if you want to iterate locally on a model then deploy it to the Watson Machine Learning (WML) service?","o":[["A","Provision a WML service & Dockerize your model"],["B","Create a Python virtual environment & Dockerize your model"],["C","Provision cloud storage & Provision a WML service"],["D","Provision a WML service & create a Python virtual environment"],["E","Dockerize your model & Provision cloud storage"]],"a":"D","t":"fa","inf":1,"low":1,"note":"Đề này không có đáp án; Claude tự giải, độ tin cậy thấp.","n":97,"vq":"Hai bước nào bắt buộc nếu bạn muốn lặp mô hình trên máy cục bộ rồi triển khai lên dịch vụ Watson Machine Learning (WML)?","vo":["Tạo dịch vụ WML & đóng gói mô hình bằng Docker","Tạo môi trường ảo Python & đóng gói mô hình bằng Docker","Tạo kho lưu trữ cloud & tạo dịch vụ WML","Tạo dịch vụ WML & tạo môi trường ảo Python","Đóng gói mô hình bằng Docker & tạo kho lưu trữ cloud"]},{"on":48,"q":"Which of the following is NOT a recommended tool for optimizing code?","o":[["A","Cython"],["B","mpi4py"],["C","TensorBoard"],["D","ipyparallel"]],"a":"C","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 17 (Phần 2: AID301c_SU26_FE retake) trong file đã có.","n":98,"vq":"Đâu KHÔNG phải là công cụ được khuyên dùng để tối ưu code?","vo":["Cython","mpi4py","TensorBoard","ipyparallel"]},{"on":49,"q":"Which type of recommender system is readily available in Spark Machine learning?","o":[["A","Utility-based recommender systems"],["B","Collaborative-based recommender systems"],["C","Content-based recommender systems"],["D","Hybrid recommender systems"],["E","Demographics-based recommender systems"]],"a":"B","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 42 (Phần 1: AID301c_SU26_RE) trong file đã có.","n":99,"vq":"Loại hệ gợi ý (recommender system) nào có sẵn trong Spark Machine Learning?","vo":["Hệ gợi ý dựa trên tiện ích (utility-based)","Hệ gợi ý cộng tác (collaborative)","Hệ gợi ý dựa trên nội dung (content-based)","Hệ gợi ý lai (hybrid)","Hệ gợi ý dựa trên nhân khẩu học (demographics)"]},{"on":50,"q":"Where should you store your API key and sensitive information?","o":[["A","In a publicly accessible file"],["B","On a machine you trust in a secure file"],["C","In a shared document"],["D","In the cloud without encryption"]],"a":"B","t":"fa","note":"Bài đăng không có đáp án; đáp án lấy theo câu trùng: khớp với Câu 8 (Phần 2: AID301c_SU26_FE retake) trong file đã có.","n":100,"vq":"Bạn nên lưu API key và thông tin nhạy cảm ở đâu?","vo":["Trong một file ai cũng truy cập được","Trong một file bảo mật trên máy bạn tin cậy","Trong một tài liệu dùng chung","Trên cloud mà không mã hóa"]}];</script>
+<script>const TOPICS={re:'Đề SU26 RE',feR:'Đề SU26 FE retake',sp:'Đề SP26 FE',fa:'Đề FA25 FE'};
+const TORDER=['re','feR','sp','fa'];
+const FILTERS=[['all','Tất cả'],['new','Chưa học'],['unk','Chưa thuộc'],['wrong','Câu sai / chưa nhớ']];
+const EXAM=new Date(2026,11,5,7,30,0);
+const BANKS={
+  main:{desc:'Phần 1: 2 đề trong file gốc (SU26 RE, SU26 FE retake)',data:QMAIN,key:'aid301_stats',fc:50,
+    chunks:[[1,50,'SU26 RE: 1–50'],[51,100,'SU26 FE retake: 51–100'],[1,100,'Toàn bộ']]},
+  ext:{desc:'Phần 2: 2 đề bổ sung từ Facebook (SP26 FE, FA25 FE)',data:QEXT,key:'aid301_stats_fb',fc:50,
+    chunks:[[1,50,'SP26 FE: 1–50'],[51,100,'FA25 FE: 51–100'],[1,100,'Toàn bộ']]}};
+let bank='main',Q,BYN,MAXN,WITH_ANS,ST;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase();
+[QMAIN,QEXT].forEach(A=>A.forEach(q=>{q._s=norm(q.q+' '+q.o.map(o=>o[1]).join(' '))}));
+const LET='ABCDEFGH';
+
+/* ---------- storage ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function loadBank(id){bank=id;const B=BANKS[id];Q=B.data;BYN={};Q.forEach(q=>BYN[q.n]=q);MAXN=Q[Q.length-1].n;WITH_ANS=Q.filter(q=>q.a);ST=store.get(B.key,{})}
+loadBank('main');
+let PLAN=store.get('aid301_plan',{});
+const R0={lv:0,w:0,c:0,fw:0,seen:0};
+const getr=n=>ST[n]||R0;
+const isMastered=n=>getr(n).lv>=2;
+const isWrong=n=>{const r=getr(n);return (r.w>0||r.fw>0)&&r.lv<2};
+function mark(n,ok,src){
+  const r=ST[n]||(ST[n]={...R0});r.seen=1;
+  if(ok){r.lv=Math.min(3,r.lv+1);if(src==='q')r.c++}
+  else{r.lv=0;if(src==='q')r.w++;else r.fw++}
+  r.u=Date.now();store.set(BANKS[bank].key,ST);refreshHeader();push(bank);
+}
+
+function pool({from=1,to=MAXN,topic='all',filter='all',needAns=true}){
+  if(from>to)[from,to]=[to,from];
+  return Q.filter(q=>q.n>=from&&q.n<=to&&(topic==='all'||q.t===topic)&&(!needAns||q.a)&&(
+    filter==='all'||(filter==='new'&&!getr(q.n).seen)||(filter==='unk'&&!isMastered(q.n))||(filter==='wrong'&&isWrong(q.n))));
+}
+
+/* ---------- header ---------- */
+function refreshHeader(){
+  const m=WITH_ANS.filter(q=>isMastered(q.n)).length,s=WITH_ANS.filter(q=>getr(q.n).seen).length,w=WITH_ANS.filter(q=>isWrong(q.n)).length;
+  $('#mMastered').textContent=m;$('#mTotal').textContent=WITH_ANS.length;$('#mSeen').textContent=s;
+  $('#mBar').style.width=(m/WITH_ANS.length*100)+'%';
+  const t=$('#tabWrong');t.hidden=!w;t.textContent=w;
+}
+function tickCountdown(){
+  const ms=EXAM-Date.now(),el=$('#countdown');
+  if(ms<=0){el.textContent='Chúc bạn thi tốt!';return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  el.innerHTML=(d?`${d}<small>ngày</small>`:'')+`${h}<small>giờ</small>${String(m).padStart(2,'0')}<small>phút</small>`;
+}
+
+/* ---------- navigation ---------- */
+let current='plan';
+function show(v){
+  current=v;
+  $$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.view===v)));
+  if(v==='plan')renderPlan();if(v==='wrong')renderWrong();if(v==='stats')renderStats();
+  if(v==='search')setTimeout(()=>$('#sInput').focus(),50);
+  updateInfos();
+  window.scrollTo(0,0);
+}
+
+/* ---------- setup forms ---------- */
+function initForms(){
+  const tcount=t=>WITH_ANS.filter(q=>q.t===t).length;
+  $$('.topicSel').forEach(s=>s.innerHTML=`<option value="all">Tất cả chủ đề</option>`+TORDER.filter(t=>tcount(t)).map(t=>`<option value="${t}">${TOPICS[t]} (${tcount(t)})</option>`).join(''));
+  $$('.filterSel').forEach(s=>s.innerHTML=FILTERS.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join(''));
+  $$('#v-fc input[type=number],#v-practice input[type=number],#v-exam input[type=number]').forEach(i=>{if(!/Min$/.test(i.id))i.max=MAXN});
+  $('#fcFrom').value=1;$('#fcTo').value=BANKS[bank].fc;$('#pFrom').value=1;$('#pTo').value=MAXN;$('#eFrom').value=1;$('#eTo').value=MAXN;
+  $$('.chips').forEach(c=>c.innerHTML=BANKS[bank].chunks.map(x=>`<button class="chip-btn" data-act="chunk" data-p="${c.dataset.for}" data-f="${x[0]}" data-t="${x[1]}">${x[2]}</button>`).join(''));
+}
+$$('#v-fc input,#v-fc select,#v-practice input,#v-practice select,#v-exam input,#v-exam select').forEach(e=>e.addEventListener('input',updateInfos));
+function bankText(){
+  $('#bankDesc').textContent=BANKS[bank].desc;
+  $$('.bank-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.b===bank)));
+  const x=Q.filter(q=>q.x).length,fx=Q.filter(q=>q.fx||(bank==='ext'&&q.note)).length;
+  const inf=Q.filter(q=>q.inf).length,low=Q.filter(q=>q.low&&q.inf).length;
+  $('#footText').textContent=bank==='main'
+    ?`Câu hỏi và đáp án lấy từ file AID301c_cau_hoi_dap_an.md (đề SU26 RE và SU26 FE retake). Câu hỏi giữ nguyên tiếng Anh; bản tiếng Việt trong flashcard do Claude dịch để hỗ trợ đọc hiểu, đáp án vẫn theo bản gốc tiếng Anh.`
+    :`Đề SP26 FE (câu 1–50) chép từ ảnh bài đăng Facebook, đáp án theo bình luận của người đăng. Đề FA25 FE (câu 51–100) không có đáp án: 16 câu lấy theo câu trùng trong file gốc, ${inf} câu Claude tự giải (nhãn "Đáp án tự giải"), trong đó ${low} câu độ tin cậy thấp. Tiến độ phần này tính riêng với Phần 1. Bản tiếng Việt do Claude dịch để hỗ trợ đọc hiểu.`;
+}
+function switchBank(id){
+  if(id===bank)return true;
+  if(QZ.e&&!QZ.e.finished&&!confirm('Bài thi thử đang làm dở sẽ bị hủy. Chuyển bộ câu hỏi?'))return false;
+  [QZ.p,QZ.e].forEach(Z=>Z&&clearInterval(Z.timer));QZ.p=QZ.e=null;FC=null;
+  ['fc','p','e'].forEach(p=>{$('#'+p+'Run').innerHTML='';$('#'+p+'Setup').hidden=false});
+  loadBank(id);initForms();bankText();refreshHeader();updateInfos();
+  if(current==='wrong')renderWrong();if(current==='stats')renderStats();if(current==='search')doSearch();
+  return true;
+}
+function readForm(p){
+  const v=id=>$('#'+p+id);
+  return {from:+v('From').value||1,to:+v('To').value||MAXN,topic:v('Topic').value,filter:v('Filter')?v('Filter').value:'all'};
+}
+function updateInfos(){
+  $('#fcInfo').textContent=pool(readForm('fc')).length+' thẻ khớp';
+  const pn=pool(readForm('p')).length;$('#pInfo').textContent=`${pn} câu khớp, sẽ lấy ngẫu nhiên ${Math.min(pn,+$('#pCount').value||0)} câu`;
+  const en=pool(readForm('e')).length;$('#eInfo').textContent=`${en} câu khớp, đề gồm ${Math.min(en,+$('#eCount').value||0)} câu`;
+}
+function setForm(p,o){
+  if(o.f!=null)$('#'+p+'From').value=o.f;if(o.to!=null)$('#'+p+'To').value=o.to;
+  $('#'+p+'Topic').value=o.topic||'all';if($('#'+p+'Filter'))$('#'+p+'Filter').value=o.filter||'all';
+  if(o.count&&$('#'+p+'Count'))$('#'+p+'Count').value=o.count;if(o.min&&$('#'+p+'Min'))$('#'+p+'Min').value=o.min;
+  updateInfos();
+}
+
+/* ---------- options helpers ---------- */
+const optText=(q,L)=>(q.o.find(o=>o[0]===L)||['',''])[1];
+function olist(q,reveal,vi){
+  return `<ol class="olist">${q.o.map((o,i)=>`<li class="${reveal&&q.a.includes(o[0])?'ok':''}"><span class="ol">${o[0]}.</span><span>${esc(vi&&q.vo?q.vo[i]:o[1])}</span></li>`).join('')}</ol>`;
+}
+function answerBlock(q,vi){
+  const tx=L=>{const i=q.o.findIndex(o=>o[0]===L);return vi&&q.vo&&i>=0?q.vo[i]:optText(q,L)};
+  if(!q.a)return `<p class="noans">File nguồn không có đáp án cho câu này.</p>`+(q.note?`<div class="note">${esc(q.note)}</div>`:'');
+  return `<div class="lbl">Đáp án ${q.a.split('').join(', ')}</div>`+q.a.split('').map(L=>`<div class="txt">${esc(tx(L))}</div>`).join('')+(q.note?`<div class="note">${esc(q.note)}</div>`:'');
+}
+function metaRow(q){return `<div class="meta"><span class="qno">Câu ${q.n}</span><span class="chip">${TOPICS[q.t]}${q.on?` · câu gốc ${q.on}`:''}</span>${q.a.length>1?`<span class="chip multi">Chọn ${q.a.length} đáp án</span>`:''}${q.low?'<span class="chip fix" title="Đáp án do Claude tự giải, độ tin cậy thấp">Độ tin cậy thấp</span>':(q.inf?'<span class="chip ext" title="File gốc ghi đáp án do Claude tự giải, không phải đáp án chính thức">Đáp án tự giải</span>':'')}${/\[hình/.test(q.q)?'<span class="chip" title="Câu gốc có hình minh họa không trích được">Có hình</span>':''}</div>`}
+
+/* ---------- flashcards ---------- */
+let FC=null;
+function startFC(list){
+  if(!list){list=pool(readForm('fc'));if($('#fcShuffle').checked)list=shuffle(list);}
+  if(!list.length){$('#fcRun').innerHTML=`<div class="panel empty">Không có thẻ nào khớp bộ lọc. Hãy mở rộng khoảng câu hoặc chọn "Tất cả".</div>`;return}
+  FC={deck:list.map(q=>q.n),i:0,flip:false,vi:false,known:0,again:0,total:list.length,showOpts:$('#fcShowOpts').checked};
+  $('#fcSetup').hidden=true;renderFC();
+}
+function renderFC(anim){
+  const run=$('#fcRun');
+  if(FC.i>=FC.deck.length){
+    run.innerHTML=`<div class="panel"><h3>Xong ${FC.total} thẻ</h3><p>Nhớ ngay: <b>${FC.known}</b> lần. Cần lặp lại: <b>${FC.again}</b> lần.</p>
+    <div class="row"><button class="btn primary" data-act="fc-redo-wrong">Ôn tiếp thẻ chưa nhớ</button><button class="btn" data-act="go-practice-range">Làm luyện tập khoảng này</button><button class="btn ghost" data-act="fc-exit">Chọn bộ thẻ khác</button></div></div>`;
+    return;
+  }
+  const q=BYN[FC.deck[FC.i]],showO=FC.showOpts||FC.flip,V=FC.flip&&FC.vi&&!!q.vq;
+  run.innerHTML=`<div class="run-top"><span>Thẻ <b>${FC.i+1}</b>/${FC.deck.length}</span><button class="btn ghost sm" data-act="fc-exit">Đổi bộ thẻ</button></div>
+  <div class="bar"><i style="width:${FC.i/FC.deck.length*100}%"></i></div>
+  <article class="fc ${FC.flip?'is-flipped':''} ${V?'is-vi':''} ${anim?'flip-anim':''}" data-act="fc-flip" tabindex="0" role="button" aria-label="${FC.flip?'Chuyển giữa bản tiếng Anh và tiếng Việt':'Lật thẻ'}">
+    ${metaRow(q)}${FC.flip?`<div class="lang ${V?'vi':'en'}">${V?'Tiếng Việt · bản dịch đọc hiểu':'English · bản gốc'}</div>`:''}
+    <p class="qtext">${esc(V?q.vq:q.q)}</p>
+    ${showO?olist(q,FC.flip,V):''}
+    ${FC.flip?`<div class="answer">${answerBlock(q,V)}</div><p class="hint">${V?'Chạm thẻ hoặc nhấn Space để quay lại bản tiếng Anh.':'Chạm thẻ hoặc nhấn Space lần nữa để xem bản tiếng Việt.'}<span class="swipe-hint"> Vuốt phải nếu nhớ, vuốt trái nếu chưa nhớ.</span></p>`:`<p class="hint">Tự trả lời trong đầu, rồi chạm vào thẻ hoặc nhấn Space để xem đáp án.</p>`}
+  </article>
+  <div class="acts">${FC.flip?`<button class="btn again" data-act="fc-again"><kbd>←</kbd> Chưa nhớ</button><button class="btn lang-btn" data-act="fc-flip">${V?'English':'Tiếng Việt'} <kbd>Space</kbd></button><button class="btn good" data-act="fc-good">Nhớ rồi <kbd>→</kbd></button>`:`<button class="btn primary" data-act="fc-flip">Lật thẻ <kbd>Space</kbd></button>`}</div>`;
+}
+function fcFlip(){
+  if(!FC||FC.i>=FC.deck.length)return;
+  if(!FC.flip){FC.flip=true;FC.vi=false}else FC.vi=!FC.vi;
+  renderFC(true);
+}
+function fcAnswer(ok){
+  const n=FC.deck[FC.i];
+  if(BYN[n].a)mark(n,ok,'f');
+  if(ok)FC.known++;else{FC.again++;FC.deck.splice(Math.min(FC.i+6,FC.deck.length),0,n)}
+  FC.i++;FC.flip=false;FC.vi=false;renderFC();
+}
+
+/* ---------- quiz (p = practice, e = exam) ---------- */
+const QZ={p:null,e:null};
+const canShuffle=q=>!q.o.some(o=>/above|both|neither|none of|all of|\b[A-H] and [A-H]\b|\[hình/i.test(o[1]));
+const sameSet=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+function startQuiz(k,list){
+  if(!list){
+    const f=readForm(k);list=shuffle(pool(f));
+    list=list.slice(0,Math.max(1,+$('#'+k+'Count').value||20));
+  }
+  if(!list.length){$('#'+k+'Run').innerHTML=`<div class="panel empty">Không có câu nào khớp bộ lọc. Hãy mở rộng khoảng câu hoặc chọn "Tất cả".</div>`;return}
+  const shuf=$('#'+k+'Shuf').checked,order={};
+  list.forEach(q=>{const ls=q.o.map(o=>o[0]);order[q.n]=shuf&&canShuffle(q)?shuffle(ls):ls});
+  const Z=QZ[k]={k,list:list.map(q=>q.n),i:0,order,sel:{},checked:{},res:{},right:0,start:Date.now(),finished:false};
+  if(k==='e'){
+    Z.end=Date.now()+Math.max(1,+$('#eMin').value||60)*6e4;
+    clearInterval(Z.timer);Z.timer=setInterval(()=>tickExam(),1000);
+  }
+  $('#'+k+'Setup').hidden=true;renderQ(k);
+}
+const fmtT=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+function tickExam(){
+  const Z=QZ.e;if(!Z||Z.finished)return;
+  const left=Z.end-Date.now(),el=$('#eTimer');
+  if(el){el.textContent='Còn '+fmtT(left);el.classList.toggle('low',left<5*6e4)}
+  if(left<=0)submitExam(true);
+}
+function renderQ(k){
+  const Z=QZ[k],run=$('#'+k+'Run'),n=Z.list[Z.i],q=BYN[n],ord=Z.order[n],multi=q.a.length>1,sel=Z.sel[n]||[],checked=k==='p'&&Z.checked[n];
+  const top=k==='p'
+    ?`<div class="run-top"><span>Câu <b>${Z.i+1}</b>/${Z.list.length}</span><span>Đúng <b>${Z.right}</b>/${Object.keys(Z.checked).length}</span><button class="btn ghost sm" data-act="q-quit" data-k="p">Kết thúc</button></div>`
+    :`<div class="run-top"><span>Câu <b>${Z.i+1}</b>/${Z.list.length}</span><span class="timer" id="eTimer">Còn ${fmtT(Z.end-Date.now())}</span><button class="btn primary sm" data-act="q-submit">Nộp bài</button></div>`;
+  const opts=ord.map((L,idx)=>{
+    let c=sel.includes(L)?'sel':'';
+    if(checked){c=q.a.includes(L)?'ok':(sel.includes(L)?'bad':'')}
+    return `<button class="opt ${multi?'multi':''} ${c}" data-act="q-pick" data-k="${k}" data-l="${L}" role="${multi?'checkbox':'radio'}" aria-checked="${sel.includes(L)}" ${checked?'disabled':''}><span class="ol">${LET[idx]}</span><span class="ot">${esc(optText(q,L))}</span></button>`;
+  }).join('');
+  let fb='';
+  if(checked){
+    const ok=Z.res[n],disp=q.a.split('').map(L=>LET[ord.indexOf(L)]).sort().join(', ');
+    fb=`<p class="fb ${ok?'ok':'bad'}">${ok?'Chính xác.':'Chưa đúng. Đáp án đúng: '+disp+'.'}</p>${q.note?`<div class="note">${esc(q.note)}</div>`:''}`;
+  }
+  let foot;
+  if(k==='p'){
+    foot=checked?`<button class="btn primary" data-act="q-next" data-k="p">${Z.i+1<Z.list.length?'Câu tiếp':'Xem kết quả'} <kbd>Enter</kbd></button>`
+      :(multi?`<button class="btn primary" data-act="q-check" data-k="p" ${sel.length?'':'disabled'}>Kiểm tra <kbd>Enter</kbd></button>`:'');
+    foot=`<div class="acts">${foot}</div>`;
+  }else{
+    foot=`<div class="nav-row"><button class="btn" data-act="q-go" data-i="${Z.i-1}" ${Z.i?'':'disabled'}>Câu trước</button><button class="btn" data-act="q-go" data-i="${Z.i+1}" ${Z.i+1<Z.list.length?'':'disabled'}>Câu sau</button></div>
+    <div class="pal" aria-label="Danh sách câu">${Z.list.map((m,i)=>`<button class="${(Z.sel[m]||[]).length?'ans':''} ${i===Z.i?'cur':''}" data-act="q-go" data-i="${i}" aria-label="Câu ${i+1}">${i+1}</button>`).join('')}</div>`;
+  }
+  run.innerHTML=`${top}<div class="bar"><i style="width:${(k==='p'?Object.keys(Z.checked).length:Object.values(Z.sel).filter(s=>s.length).length)/Z.list.length*100}%"></i></div>
+  <div class="qcard">${metaRow(q)}<p class="qtext">${esc(q.q)}</p>${multi?`<p class="hint" style="margin:-6px 0 12px">Câu nhiều đáp án: chọn đủ ${q.a.length} phương án.</p>`:''}<div class="opts" role="${multi?'group':'radiogroup'}">${opts}</div>${fb}</div>${foot}`;
+}
+function pick(k,L){
+  const Z=QZ[k];if(!Z||Z.finished)return;const n=Z.list[Z.i],q=BYN[n];
+  if(k==='p'&&Z.checked[n])return;
+  let sel=Z.sel[n]||[];
+  if(q.a.length>1)sel=sel.includes(L)?sel.filter(x=>x!==L):[...sel,L];else sel=[L];
+  Z.sel[n]=sel;
+  if(k==='p'&&q.a.length===1)check('p');else renderQ(k);
+}
+function check(k){
+  const Z=QZ[k],n=Z.list[Z.i],q=BYN[n],sel=Z.sel[n]||[];
+  if(!sel.length||Z.checked[n])return;
+  const ok=sameSet(sel,q.a.split(''));Z.checked[n]=true;Z.res[n]=ok;if(ok)Z.right++;
+  mark(n,ok,'q');renderQ(k);
+}
+function nextQ(){const Z=QZ.p;Z.i++;if(Z.i>=Z.list.length)results('p');else{renderQ('p');scrollRun('p')}}
+function goQ(i){const Z=QZ.e;if(i<0||i>=Z.list.length)return;Z.i=i;renderQ('e')}
+function scrollRun(k){const el=$('#'+k+'Run');if(el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start'})}
+function submitExam(auto){
+  const Z=QZ.e;if(Z.finished)return;
+  if(!auto){const un=Z.list.filter(n=>!(Z.sel[n]||[]).length).length;if(un&&!confirm(`Còn ${un} câu chưa trả lời. Nộp bài?`))return}
+  Z.list.forEach(n=>{const ok=sameSet(Z.sel[n]||[],BYN[n].a.split(''));Z.res[n]=ok;Z.checked[n]=true;if(ok)Z.right++;mark(n,ok,'q')});
+  results('e');
+}
+function results(k){
+  const Z=QZ[k];Z.finished=true;clearInterval(Z.timer);
+  const done=Z.list.filter(n=>Z.checked[n]),wrongs=done.filter(n=>!Z.res[n]);
+  const pct=done.length?Math.round(Z.right/done.length*100):0,used=Date.now()-Z.start;
+  const score10=done.length?(Z.right/Z.list.length*10).toFixed(1):'0';
+  Z.wrongs=wrongs;
+  const rv=wrongs.map(n=>{const q=BYN[n],sel=Z.sel[n]||[];
+    return `<div class="rv">${metaRow(q)}<p class="qtext">${esc(q.q)}</p>
+    <p class="yours">Bạn chọn: ${sel.length?sel.map(L=>`<s>${esc(optText(q,L))}</s>`).join('; '):'(bỏ trống)'}</p>
+    <p class="right">Đáp án: ${q.a.split('').map(L=>esc(optText(q,L))).join('; ')}</p>${q.note?`<div class="note">${esc(q.note)}</div>`:''}</div>`}).join('');
+  $('#'+k+'Run').innerHTML=`<div class="panel">
+    <div class="score"><span class="big">${Z.right}/${k==='e'?Z.list.length:done.length}</span><span class="pct">${pct}%${k==='e'?`, quy đổi ${score10}/10`:''}</span></div>
+    <p style="color:var(--muted)">Thời gian: ${fmtT(used)}${k==='e'&&used>=Z.end-Z.start?' (hết giờ, bài tự nộp)':''}</p>
+    <div class="row">${wrongs.length?`<button class="btn primary" data-act="q-redo" data-k="${k}">Luyện lại ${wrongs.length} câu sai này</button>`:''}<button class="btn" data-act="q-new" data-k="${k}">${k==='e'?'Thi đề mới':'Luyện bộ khác'}</button><button class="btn ghost" data-act="nav" data-v="plan">Về lịch học</button></div></div>
+    ${wrongs.length?`<div class="panel"><h3 style="margin-bottom:6px">Các câu làm sai</h3>${rv}</div>`:`<div class="panel empty">Không sai câu nào. Tốt lắm!</div>`}`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- wrong list ---------- */
+function renderWrong(){
+  const ws=WITH_ANS.filter(q=>isWrong(q.n));
+  if(!ws.length){$('#wrongBox').innerHTML=`<div class="panel empty">Chưa có câu nào ở đây. Làm một bài luyện tập hoặc học flashcard, câu sai sẽ được ghi lại tự động.</div>`;return}
+  $('#wrongBox').innerHTML=`<div class="row" style="margin-bottom:14px"><button class="btn primary" data-act="wrong-practice">Luyện lại ${ws.length} câu</button><button class="btn" data-act="wrong-fc">Ôn bằng flashcard</button></div>
+  <div class="panel">${ws.map(q=>{const r=getr(q.n);return `<div class="item">${metaRow(q)}<p class="qtext">${esc(q.q)}</p>
+    <p class="right" style="color:var(--green);font-weight:500;margin:0">Đáp án: ${q.a.split('').map(L=>`${L}. ${esc(optText(q,L))}`).join('; ')}</p>
+    <div class="item-foot"><span>Sai ${r.w} lần khi làm bài, chưa nhớ ${r.fw} lần ở flashcard</span><button class="btn sm" data-act="wrong-ok" data-n="${q.n}">Đã thuộc câu này</button></div></div>`}).join('')}</div>`;
+}
+
+/* ---------- search ---------- */
+function hl(text,terms){
+  let out=esc(text);if(!terms.length||text.includes('$'))return out;
+  // highlight on accent-insensitive match: map positions via normalized string
+  const nt=norm(text);const marks=[];
+  terms.forEach(t=>{let i=nt.indexOf(t);while(i>=0){marks.push([i,i+t.length]);i=nt.indexOf(t,i+t.length)}});
+  if(!marks.length)return out;
+  marks.sort((a,b)=>a[0]-b[0]);const merged=[];marks.forEach(m=>{const l=merged[merged.length-1];if(l&&m[0]<=l[1])l[1]=Math.max(l[1],m[1]);else merged.push([...m])});
+  let res='',p=0;merged.forEach(([a,b])=>{res+=esc(text.slice(p,a))+'<mark>'+esc(text.slice(a,b))+'</mark>';p=b});return res+esc(text.slice(p));
+}
+function doSearch(){
+  const raw=$('#sInput').value.trim(),box=$('#sRes');
+  if(!raw){box.innerHTML=`<div class="empty">Nhập từ khóa để tìm trong ${Q.length} câu.</div>`;return}
+  let found;const terms=norm(raw).split(/\s+/).filter(Boolean);
+  if(/^\d+$/.test(raw))found=BYN[+raw]?[BYN[+raw]]:[];
+  else found=Q.filter(q=>terms.every(t=>q._s.includes(t)));
+  const shown=found.slice(0,40);
+  box.innerHTML=found.length?`<p style="color:var(--muted);margin:0 0 6px">${found.length} kết quả${found.length>40?', hiển thị 40 câu đầu':''}</p>`+shown.map(q=>`<div class="item">${metaRow(q)}<p class="qtext">${hl(q.q,terms)}</p>
+    <ol class="olist">${q.o.map(o=>`<li class="${q.a.includes(o[0])?'ok':''}"><span class="ol">${o[0]}.</span><span>${hl(o[1],terms)}</span></li>`).join('')}</ol>
+    ${q.a?'':'<p class="noans">File nguồn không có đáp án cho câu này.</p>'}${q.note?`<div class="note">${esc(q.note)}</div>`:''}</div>`).join(''):`<div class="empty">Không tìm thấy câu nào chứa "${esc(raw)}".</div>`;
+}
+
+/* ---------- stats ---------- */
+function renderStats(){
+  const tot=WITH_ANS.length,m=WITH_ANS.filter(q=>isMastered(q.n)).length,s=WITH_ANS.filter(q=>getr(q.n).seen).length;
+  let c=0,w=0;Object.values(ST).forEach(r=>{c+=r.c;w+=r.w});
+  const tps=TORDER.map(t=>{const qs=WITH_ANS.filter(q=>q.t===t);let tc=0,tw=0;qs.forEach(q=>{tc+=getr(q.n).c;tw+=getr(q.n).w});const tm=qs.filter(q=>isMastered(q.n)).length;
+    return `<div class="tp"><div class="tp-h"><b>${TOPICS[t]}</b><span>Thuộc ${tm}/${qs.length}${tc+tw?`, đúng ${Math.round(tc/(tc+tw)*100)}% lượt làm`:''}</span></div><div class="bar"><i style="width:${tm/qs.length*100}%"></i></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" data-act="topic-fc" data-t="${t}">Flashcard chủ đề này</button><button class="btn sm" data-act="topic-p" data-t="${t}">Luyện tập 20 câu</button></div></div>`}).join('');
+  $('#statsBox').innerHTML=`<div class="st-grid">
+    <div class="st"><b>${m}</b><span>câu đã thuộc / ${tot}</span></div>
+    <div class="st"><b>${s}</b><span>câu đã học ít nhất 1 lần</span></div>
+    <div class="st"><b>${c+w?Math.round(c/(c+w)*100)+'%':'–'}</b><span>tỉ lệ đúng (${c+w} lượt làm)</span></div>
+    <div class="st"><b>${WITH_ANS.filter(q=>isWrong(q.n)).length}</b><span>câu cần ôn lại</span></div></div>
+  <div class="panel"><h3 style="margin-bottom:6px">Theo chủ đề</h3>${tps}</div>
+  <div class="row" style="margin-top:16px"><button class="btn ghost" data-act="reset">Xóa tiến độ của bộ này</button></div>`;
+}
+
+/* ---------- plan ---------- */
+const PLANDATA=[
+ {d:'2026-11-30',t:'Thứ Hai 30/11',s:'Phần 1: đề SU26 RE và SU26 FE retake',b:[
+  ['a1a','08:00','Flashcard đề SU26 RE (câu 1–50)','Khoảng 45–60 phút',{m:'fc',f:1,to:50}],
+  ['a1b','14:00','Flashcard đề SU26 FE retake (câu 51–100)','',{m:'fc',f:51,to:100}],
+  ['a1c','20:00','Luyện tập 30 câu Phần 1','',{m:'p',f:1,to:100,count:30}]]},
+ {d:'2026-12-01',t:'Thứ Ba 1/12',s:'Phần 2: đề SP26 FE và FA25 FE',b:[
+  ['a2a','08:00','Phần 2: Flashcard đề SP26 FE (câu 1–50)','',{bank:'ext',m:'fc',f:1,to:50}],
+  ['a2b','14:00','Phần 2: Flashcard đề FA25 FE (câu 51–100)','Chú ý các câu có nhãn "Đáp án tự giải"',{bank:'ext',m:'fc',f:51,to:100}],
+  ['a2c','20:00','Phần 2: Luyện tập 30 câu','',{bank:'ext',m:'p',f:1,to:100,count:30}]]},
+ {d:'2026-12-02',t:'Thứ Tư 2/12',s:'Thi thử lần 1 cả hai phần',b:[
+  ['a3a','08:00','Phần 1: Thi thử 50 câu, 60 phút','',{m:'e',count:50,min:60}],
+  ['a3b','09:30','Phần 1: Luyện lại câu sai','',{m:'wrongp'}],
+  ['a3c','14:00','Phần 2: Thi thử 50 câu, 60 phút','',{bank:'ext',m:'e',count:50,min:60}],
+  ['a3d','15:30','Phần 2: Luyện lại câu sai','',{bank:'ext',m:'wrongp'}]]},
+ {d:'2026-12-03',t:'Thứ Năm 3/12',s:'Củng cố câu chưa thuộc',b:[
+  ['a4a','08:00','Flashcard các câu chưa thuộc Phần 1','',{m:'fc',f:1,to:100,filter:'unk',shuffle:true}],
+  ['a4b','14:00','Phần 2: Flashcard các câu chưa thuộc','',{bank:'ext',m:'fc',f:1,to:100,filter:'unk',shuffle:true}],
+  ['a4c','20:00','Phần 2: Luyện tập 40 câu chưa thuộc','',{bank:'ext',m:'p',f:1,to:100,count:40,filter:'unk'}]]},
+ {d:'2026-12-04',t:'Thứ Sáu 4/12',s:'Thi thử lần 2, rồi nghỉ sớm',b:[
+  ['a5a','08:00','Phần 1: Thi thử 50 câu, 60 phút (lần 2)','',{m:'e',count:50,min:60}],
+  ['a5b','09:30','Phần 1: Luyện lại câu sai','',{m:'wrongp'}],
+  ['a5c','14:00','Phần 2: Thi thử 50 câu, 60 phút (lần 2)','',{bank:'ext',m:'e',count:50,min:60}],
+  ['a5d','15:30','Phần 2: Luyện lại câu sai','',{bank:'ext',m:'wrongp'}],
+  ['a5e','21:30','Dừng học, đi ngủ','',null]]},
+ {d:'2026-12-05',t:'Thứ Bảy 5/12',s:'Ngày thi AID301c',exam:true,b:[
+  ['a6a','06:00','Flashcard câu sai và chưa nhớ Phần 1','Ôn nhẹ, không học câu mới',{m:'wrongfc'}],
+  ['a6b','06:30','Phần 2: Flashcard câu sai và chưa nhớ','',{bank:'ext',m:'wrongfc'}],
+  ['a6c','07:00','Có mặt tại phòng thi','',null],
+  ['a6d','07:30','Thi AID301c','Giờ thi đang để tạm 7:30, hãy báo nếu giờ thật khác',null]]}
+];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function renderPlan(){
+  const today=ymd(new Date());let nextMarked=false;
+  $('#planList').innerHTML=PLANDATA.map(day=>{
+    const isToday=day.d===today,doneN=day.b.filter(b=>planDone(b[0])).length;
+    return `<div class="day ${isToday?'today':''} ${day.exam?'exam':''} ${day.opt?'optional':''}"><div class="day-h"><h3>${day.t}${isToday?'<span class="today-tag">Hôm nay</span>':''}</h3><p>${day.s}. Xong ${doneN}/${day.b.length}</p></div>
+    ${day.b.map(b=>{const done=planDone(b[0]);let nx='';if(isToday&&!done&&!nextMarked){nx='next';nextMarked=true}
+      return `<div class="blk ${done?'done':''} ${nx}"><input type="checkbox" data-act="plan-toggle" data-id="${b[0]}" ${done?'checked':''} aria-label="Đánh dấu xong: ${esc(b[2])}"><span class="tm">${b[1]}</span><span class="tx"><span class="ti">${esc(b[2])}</span>${b[3]?`<span class="ds">${esc(b[3])}</span>`:''}</span>${b[4]?`<button class="btn sm ${nx?'primary':''} go" data-act="plan-go" data-id="${b[0]}">Bắt đầu</button>`:'<span></span>'}</div>`}).join('')}</div>`}).join('')
+  +`<div class="panel"><h3 style="margin-bottom:8px">Cách dùng hiệu quả</h3><ul class="tips">
+  <li>Phím tắt trên máy tính: Space lật thẻ, nhấn Space lần nữa để xem bản tiếng Việt; mũi tên trái (←) chưa nhớ, mũi tên phải (→) nhớ rồi. Khi làm bài: A–F hoặc 1–6 để chọn, Enter để sang câu. Trên điện thoại: vuốt phải nếu nhớ, vuốt trái nếu chưa nhớ.</li>
+  <li>Lịch bắt đầu từ 30/11, sau khi bạn thi xong REL301m (28/11) và MLN122 (29/11). Nếu có thời gian trống trước đó, có thể học trước Phần 1.</li>
+  <li>Phần 2 có 34 câu ở đề FA25 FE do Claude tự giải (nhãn "Đáp án tự giải"), 4 câu có nhãn "Độ tin cậy thấp". Hãy đối chiếu tài liệu khóa học ở các câu này.</li>
+  <li>Số câu và thời gian thi thử (50 câu, 60 phút) là mặc định để luyện, hãy chỉnh ở tab Thi thử theo cấu trúc đề thật.</li>
+  <li>Mỗi phần có tiến độ và mục "Câu sai" riêng, đổi phần bằng nút ở đầu trang.</li></ul></div>`;
+}
+function launch(a){
+  if(!switchBank(a.bank||'main'))return;
+  if(a.m==='fc'){setForm('fc',{f:a.f,to:a.to,filter:a.filter});$('#fcShuffle').checked=!!a.shuffle;show('fc');startFC()}
+  else if(a.m==='p'){setForm('p',{f:a.f,to:a.to,count:a.count,filter:a.filter});show('practice');startQuiz('p')}
+  else if(a.m==='e'){setForm('e',{f:1,to:MAXN,count:a.count,min:a.min});show('exam');startQuiz('e')}
+  else if(a.m==='wrongp'){show('practice');const ws=shuffle(WITH_ANS.filter(q=>isWrong(q.n)));if(!ws.length){$('#pSetup').hidden=false;$('#pRun').innerHTML=`<div class="panel empty">Chưa có câu sai nào để luyện lại.</div>`;return}startQuiz('p',ws)}
+  else if(a.m==='wrongfc'){show('fc');const ws=shuffle(WITH_ANS.filter(q=>isWrong(q.n)));if(!ws.length){$('#fcSetup').hidden=false;$('#fcRun').innerHTML=`<div class="panel empty">Chưa có câu sai hay thẻ chưa nhớ nào. Bạn có thể chọn khoảng câu bên trên để ôn.</div>`;return}startFC(ws)}
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act],[data-view]');if(!el)return;
+  if(el.dataset.view&&!el.dataset.act){show(el.dataset.view);return}
+  const a=el.dataset.act,k=el.dataset.k;
+  switch(a){
+    case 'nav':show(el.dataset.v);break;
+    case 'bank':switchBank(el.dataset.b);break;
+    case 'chunk':{const p=el.dataset.p;$('#'+p+'From').value=el.dataset.f;$('#'+p+'To').value=el.dataset.t;updateInfos();break}
+    case 'fc-start':startFC();break;
+    case 'fc-flip':fcFlip();break;
+    case 'fc-good':fcAnswer(true);break;
+    case 'fc-again':fcAnswer(false);break;
+    case 'fc-exit':FC=null;$('#fcRun').innerHTML='';$('#fcSetup').hidden=false;updateInfos();break;
+    case 'fc-redo-wrong':launch({m:'wrongfc'});break;
+    case 'go-practice-range':setForm('p',{f:$('#fcFrom').value,to:$('#fcTo').value,count:30,topic:$('#fcTopic').value});show('practice');$('#pSetup').hidden=false;$('#pRun').innerHTML='';break;
+    case 'q-start':startQuiz(k);break;
+    case 'q-pick':pick(k,el.dataset.l);break;
+    case 'q-check':check(k);break;
+    case 'q-next':nextQ();break;
+    case 'q-go':goQ(+el.dataset.i);break;
+    case 'q-submit':submitExam(false);break;
+    case 'q-quit':if(Object.keys(QZ.p.checked).length)results('p');else{QZ.p=null;$('#pRun').innerHTML='';$('#pSetup').hidden=false}break;
+    case 'q-redo':{const ws=QZ[k].wrongs.map(n=>BYN[n]);show('practice');startQuiz('p',shuffle(ws));break}
+    case 'q-new':QZ[k]=null;$('#'+k+'Run').innerHTML='';$('#'+k+'Setup').hidden=false;updateInfos();break;
+    case 'wrong-practice':launch({m:'wrongp'});break;
+    case 'wrong-fc':launch({m:'wrongfc'});break;
+    case 'wrong-ok':{const n=+el.dataset.n;const r=ST[n]||(ST[n]={...R0});r.lv=2;r.seen=1;r.u=Date.now();store.set(BANKS[bank].key,ST);refreshHeader();renderWrong();push(bank);break}
+    case 'topic-fc':setForm('fc',{f:1,to:MAXN,topic:el.dataset.t});show('fc');$('#fcSetup').hidden=false;$('#fcRun').innerHTML='';FC=null;break;
+    case 'topic-p':setForm('p',{f:1,to:MAXN,topic:el.dataset.t,count:20});show('practice');startQuiz('p');break;
+    case 'plan-go':{for(const d of PLANDATA)for(const b of d.b)if(b[0]===el.dataset.id)launch(b[4]);break}
+    case 'reset':if(confirm('Xóa toàn bộ tiến độ của bộ câu hỏi đang chọn? Không thể hoàn tác.')){ST={};META[bank]={resetAt:Date.now()};store.set('aid301_meta',META);store.set(BANKS[bank].key,ST);refreshHeader();renderStats();push(bank)}break;
+  }
+});
+document.addEventListener('change',e=>{
+  const el=e.target;if(el.dataset&&el.dataset.act==='plan-toggle'){PLAN[el.dataset.id]={v:el.checked,u:Date.now()};store.set('aid301_plan',PLAN);renderPlan();push('plan')}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(current==='fc'&&FC&&FC.i<FC.deck.length){
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();fcFlip()}
+    else if(FC.flip&&e.key==='ArrowLeft'){e.preventDefault();fcAnswer(false)}
+    else if(FC.flip&&e.key==='ArrowRight'){e.preventDefault();fcAnswer(true)}
+    return;
+  }
+  const k=current==='exam'?'e':current==='practice'?'p':null;if(!k)return;
+  const Z=QZ[k];if(!Z||Z.finished)return;
+  const key=e.key.toLowerCase(),pos=Math.max('abcdefgh'.indexOf(key),'12345678'.indexOf(key));
+  if(pos>=0){const L=Z.order[Z.list[Z.i]][pos];if(L){e.preventDefault();pick(k,L)}}
+  else if(e.key==='Enter'){e.preventDefault();if(k==='p'){Z.checked[Z.list[Z.i]]?nextQ():check('p')}else goQ(Z.i+1)}
+  else if(k==='e'&&e.key==='ArrowRight')goQ(Z.i+1);
+  else if(k==='e'&&e.key==='ArrowLeft')goQ(Z.i-1);
+});
+$('#sInput').addEventListener('input',()=>{clearTimeout(window._st);window._st=setTimeout(doSearch,120)});
+
+/* ---------- sync across devices ---------- */
+const META=store.get('aid301_meta',{});
+const planDone=id=>{const p=PLAN[id];return p===true||!!(p&&p.v)};
+const SYNC={db:null,uid:null,ready:false,t:{},busy:{},again:{}};
+function setSync(s){const el=$('#syncState');if(!el)return;el.dataset.s=s;
+  el.textContent={on:'Đã đồng bộ với tài khoản',saving:'Đang lưu…',local:'Chỉ lưu trên thiết bị này',err:'Chưa lưu được, sẽ thử lại',wait:'Đang kết nối…'}[s]||''}
+function mergeMap(a,b,resetAt){const out={};for(const src of [a||{},b||{}])for(const k in src){let r=src[k];if(r===true)r={v:true,u:0};if(!r||typeof r!=='object')continue;if((r.u||0)<(resetAt||0))continue;if(!out[k]||(r.u||0)>(out[k].u||0))out[k]=r}return out}
+const sref=id=>SYNC.db.collection('data/users/'+SYNC.uid).doc(id);
+async function syncDoc(id){
+  const snap=await sref(id).get();const rem=snap.exists?(snap.data()||{}):{};
+  if(id==='plan'){
+    const m=mergeMap(PLAN,rem.plan,0);PLAN=m;store.set('aid301_plan',PLAN);
+    if(JSON.stringify(m)!==JSON.stringify(rem.plan||{}))await sref(id).set({plan:m,updatedAt:Date.now()});
+    return;
+  }
+  const resetAt=Math.max((META[id]||{}).resetAt||0,rem.resetAt||0);META[id]={resetAt};store.set('aid301_meta',META);
+  const local=id===bank?ST:store.get(BANKS[id].key,{});
+  const m=mergeMap(local,rem.stats,resetAt);store.set(BANKS[id].key,m);if(id===bank)ST=m;
+  if(JSON.stringify(m)!==JSON.stringify(rem.stats||{})||(rem.resetAt||0)!==resetAt)await sref(id).set({stats:m,resetAt,updatedAt:Date.now()});
+}
+async function pullAll(){
+  if(!SYNC.db)return;
+  try{setSync('saving');for(const id of ['main','ext','plan'])await syncDoc(id);setSync('on')}catch(e){setSync('err')}
+  refreshHeader();if(current==='plan')renderPlan();if(current==='wrong')renderWrong();if(current==='stats')renderStats();updateInfos();
+}
+function push(id){
+  if(!SYNC.ready)return;clearTimeout(SYNC.t[id]);
+  SYNC.t[id]=setTimeout(async()=>{
+    if(SYNC.busy[id]){SYNC.again[id]=true;return}
+    SYNC.busy[id]=true;setSync('saving');
+    try{await syncDoc(id);setSync('on')}catch(e){setSync('err');setTimeout(()=>push(id),15000)}
+    SYNC.busy[id]=false;if(SYNC.again[id]){SYNC.again[id]=false;push(id)}
+  },1500);
+}
+async function initSync(){
+  if(!window.claude||typeof window.claude.use!=='function'){setSync('local');return}
+  setSync('wait');
+  try{
+    const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    const uid=db&&user?await user.id():null;
+    if(!uid){setSync('local');return}
+    SYNC.db=db;SYNC.uid=uid;await pullAll();SYNC.ready=true;
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullAll()});
+  }catch(e){setSync('local')}
+}
+
+/* ---------- swipe on flashcard (phone) ---------- */
+let sw=null;
+document.addEventListener('touchstart',e=>{const c=e.target.closest('.fc');sw=(c&&FC&&FC.flip)?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!sw)return;const dx=e.changedTouches[0].clientX-sw.x,dy=e.changedTouches[0].clientY-sw.y;sw=null;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)fcAnswer(dx>0)},{passive:true});
+
+/* ---------- init ---------- */
+initForms();refreshHeader();tickCountdown();setInterval(tickCountdown,30000);
+bankText();updateInfos();
+(function(){const t=ymd(new Date());const day=PLANDATA.find(d=>d.d===t);show('plan')})();
+doSearch();
+initSync();
+
+/* ---------- math rendering ---------- */
+(function(){
+  const root=document.querySelector('main');let t=null,busy=false;
+  const run=()=>{if(!window.MathJax||!MathJax.typesetPromise||busy)return;busy=true;obs.disconnect();
+    MathJax.typesetPromise([root]).catch(()=>{}).finally(()=>{busy=false;obs.observe(root,{childList:true,subtree:true})})};
+  const obs=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(run,30)});
+  obs.observe(root,{childList:true,subtree:true});
+  window.__texRun=run;
+})();
+</script>
+</body></html>
